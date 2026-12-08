@@ -1,0 +1,28 @@
+# Podcast Scraper
+
+> Podcast Scraper is a free macOS app (macOS 13 or later, Apple silicon) by Connected Mate that records a Google Meet call as separate tracks, one video file and one audio file per person, then prepares the files to edit a podcast. Independent project, not affiliated with Google.
+
+## Facts (EN)
+
+- What it does: you paste a Google Meet link, join the call inside the app and click Record. After the call it prepares one MP4 video (H.264) and one WAV audio file per person, the screen share, a full mix, a transcript, chapters, the list of tags, and timeline files (FCPXML for DaVinci Resolve and Final Cut, XML for Premiere).
+- Who speaks is taken from Meet's own signalling. Your own microphone is also kept raw at 48 kHz 24-bit.
+- A safety recording of the whole call runs alongside. If Meet crashes or reloads, the app rejoins and resumes on its own.
+- Tags during the call: a bar under the call ("À couper", "Moment fort" by default, nine buttons at most), one click or Option+1 to Option+9.
+- Transcription runs on the Mac; no audio leaves it. Its model (1.6 GB) is downloaded once, at the first transcription.
+- Recordings are saved in the Movies > Podcast Scraper folder of the Mac. The app sends them nowhere.
+- A coding agent (Claude Code, Codex or another MCP-compatible agent) can be connected locally to set up the tag bar and read sessions.
+- Price: free, no subscription, no account to create in the app.
+- Limits: quality is capped by what Meet sends (Meet only transmits the three loudest voices at any moment). Importing the timeline files into DaVinci Resolve, Final Cut and Premiere has not yet been checked in those editors. The app's interface is in French only. Guests are not told by the app that they are recorded: tell them yourself.
+
+## En bref (FR)
+
+Podcast Scraper est une app Mac gratuite (macOS 13 ou plus récent, puce Apple) de Connected Mate. Elle enregistre un appel Google Meet piste par piste : une vidéo et un son par personne, le partage d'écran, plus un enregistrement de secours de tout l'appel. Après l'appel, elle prépare la transcription (faite sur le Mac), les chapitres, la liste des repères et des fichiers de montage (FCPXML pour DaVinci Resolve et Final Cut, XML pour Premiere). Limites : la qualité est celle que Meet envoie ; l'import des fichiers de montage n'a pas encore été vérifié dans ces logiciels ; l'interface est en français ; projet indépendant, sans lien avec Google.
+
+## Links
+
+- [Site (français)](https://connected-mate.github.io/podcast-scraper/)
+- [Site (English)](https://connected-mate.github.io/podcast-scraper/en/)
+- [Download (DMG)](https://github.com/Connected-Mate/podcast-scraper/releases/latest/download/Podcast-Scraper.dmg)
+- [Releases](https://github.com/Connected-Mate/podcast-scraper/releases)
+- [Report a problem](https://github.com/Connected-Mate/podcast-scraper/issues)
+- Publisher: [Connected Mate](https://connectedmate.com) · Author: [Alexandre Cormeraie](https://cormeraie.fr)

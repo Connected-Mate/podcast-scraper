@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Podcast Scraper — Your Google Meet podcast, track by track</title>
-<meta name="description" content="Free Mac app: records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the podcast edit.">
+<meta name="description" content="Podcast Scraper is a free Mac app that records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the edit.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://connected-mate.github.io/podcast-scraper/en/">
 <link rel="alternate" hreflang="fr" href="https://connected-mate.github.io/podcast-scraper/">
@@ -20,14 +20,14 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://connected-mate.github.io/podcast-scraper/en/">
 <meta property="og:title" content="Podcast Scraper — Your Google Meet podcast, track by track">
-<meta property="og:description" content="Free Mac app: records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the podcast edit.">
+<meta property="og:description" content="Podcast Scraper is a free Mac app that records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the edit.">
 <meta property="og:image" content="https://connected-mate.github.io/podcast-scraper/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Podcast Scraper: your Google Meet podcast, track by track.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Podcast Scraper — Your Google Meet podcast, track by track">
-<meta name="twitter:description" content="Free Mac app: records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the podcast edit.">
+<meta name="twitter:description" content="Podcast Scraper is a free Mac app that records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the edit.">
 <meta name="twitter:image" content="https://connected-mate.github.io/podcast-scraper/assets/og-en.jpg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../motion.css">
@@ -41,14 +41,12 @@ document.documentElement.classList.replace('no-js', 'js');
   "@type": "SoftwareApplication",
   "name": "Podcast Scraper",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "macOS 13 or later · Apple silicon (M1 and newer)",
-  "description": "Free Mac app: records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the podcast edit.",
+  "operatingSystem": "macOS 13+",
+  "processorRequirements": "Apple silicon (arm64)",
+  "description": "Podcast Scraper is a free Mac app that records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the edit.",
   "url": "https://connected-mate.github.io/podcast-scraper/en/",
   "image": "https://connected-mate.github.io/podcast-scraper/assets/og-en.jpg",
-  "inLanguage": [
-    "fr",
-    "en"
-  ],
+  "inLanguage": "fr",
   "isAccessibleForFree": true,
   "publisher": {
     "@type": "Organization",
@@ -68,6 +66,87 @@ document.documentElement.classList.replace('no-js', 'js');
   "downloadUrl": "https://github.com/Connected-Mate/podcast-scraper/releases/latest/download/Podcast-Scraper.dmg"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. No subscription, no paid version, and the app does not ask you to create an account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a Google app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Podcast Scraper is an independent project, not affiliated with Google. Google Meet is a trademark of Google."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a Google account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for the app. You enter the call as you would in a browser: as a guest with your name, once the host lets you in, or with the “Se connecter à Google” (sign in to Google) button. Joining as a guest has been checked on a real call; signing in to a Google account has not yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What quality do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whatever Meet delivers, never downscaled, so it depends on each person's connection and camera. The app asks Meet for its best quality and writes down the resolution it actually received. For sound, Meet only sends the three loudest voices at any moment. Your own mic is kept raw at 48 kHz 24-bit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my guests need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, they join the Meet call as usual. Always tell them you are recording: the app will not do it for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do my recordings go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Into the Movies > Podcast Scraper folder on your Mac. The app sends them nowhere. Transcription also runs on your Mac; its model (1.6 GB) is downloaded once, the first time you transcribe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with my editing software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app writes an FCPXML file (DaVinci Resolve, Final Cut) and an XML file for Premiere. Importing these two files has not yet been checked in those editors. The video and audio files themselves are plain MP4 and WAV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Mac with Apple silicon (M1 or newer) running macOS 13 or later. The app's interface is in French."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drag Podcast Scraper from Applications to the Trash. Your recordings stay in Movies > Podcast Scraper."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -82,7 +161,7 @@ document.documentElement.classList.replace('no-js', 'js');
 <section class="wrap hero" aria-labelledby="title">
   <p class="badge">Free · for Apple silicon Macs</p>
   <h1 class="display" id="title">Record your podcast on Google Meet, one track per person.</h1>
-  <p class="lede">Paste the link, join the call inside the app, hit Record. When you stop: one video and one audio file per person, the screen share, a transcript and a timeline file for DaVinci Resolve, Final Cut or Premiere.</p>
+  <p class="lede">Podcast Scraper is a free Mac app for people who record their podcast over a video call. Paste your Meet link and hit Record. After the call, it prepares one video and one audio file per person, the screen share, a transcript and a timeline file for DaVinci Resolve, Final Cut or Premiere.</p>
   <div class="cta"><a class="btn btn--go btn--lg" href="https://github.com/Connected-Mate/podcast-scraper/releases/latest/download/Podcast-Scraper.dmg" data-download data-repo="Connected-Mate/podcast-scraper" data-soon="Coming soon" data-soon-note="The first version is on its way. Come back soon, or follow the project on GitHub." data-releases="https://github.com/Connected-Mate/podcast-scraper/releases"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-download-label>Download for Mac</span></a><a class="btn btn--ghost btn--lg" href="#features">How it works</a></div>
   <p class="fine">macOS 13 or later · Apple silicon (M1 and newer)</p>
   <p class="fine" data-download-note hidden></p>
@@ -91,21 +170,21 @@ document.documentElement.classList.replace('no-js', 'js');
 <section class="wrap section" id="features" data-reveal aria-labelledby="features-title">
   <h2 class="h2" id="features-title">What it does</h2>
   <ul class="features" role="list">
-    <li class="feature"><h3>One video per person</h3><p>Every participant gets their own video file, at the resolution Meet delivers, encoded in H.264 by the Mac&#x27;s chip. The screen share is recorded separately.</p></li>
-    <li class="feature"><h3>One audio file per person</h3><p>The app knows who is speaking from Meet&#x27;s own signalling and files each voice under its name. Your own mic is also kept raw, at 48 kHz 24-bit.</p></li>
-    <li class="feature"><h3>Nothing gets lost</h3><p>A safety recording of the whole call runs alongside. If Meet crashes, reloads or the network drops, recording resumes on its own.</p></li>
-    <li class="feature"><h3>Tags while you talk</h3><p>A bar under the call: “À couper” (cut this), “Moment fort” (highlight), or your own. One click or ⌥1 to ⌥9 and the tag lands on the exact second.</p></li>
-    <li class="feature"><h3>Transcription on your Mac</h3><p>Who says what, sentence by sentence, with your tags inline. It all happens on your Mac: no audio goes anywhere else.</p></li>
-    <li class="feature"><h3>Ready for the edit</h3><p>A timeline file for DaVinci Resolve and Final Cut (FCPXML), another for Premiere (XML), chapters and the list of tags. Every track is aligned.</p></li>
-    <li class="feature"><h3>Plug in your agent</h3><p>The “Brancher un agent” button copies what Claude Code, Codex or another agent needs to connect to the app, on your Mac. It sets up your tag bar and reads your sessions.</p></li>
+    <li class="feature"><h3>One video per person</h3><p>Every participant gets their own MP4 video file (H.264), at the resolution Meet delivers, never downscaled. The screen share is recorded separately.</p></li>
+    <li class="feature"><h3>One audio file per person</h3><p>Meet itself signals who is speaking, and the app uses that to put each voice in its own file. Your own mic is also kept raw, at 48 kHz 24-bit.</p></li>
+    <li class="feature"><h3>A safety recording</h3><p>The whole call is also recorded alongside, picture and sound. If Meet crashes or reloads, the app goes back in and resumes on its own. If the network drops, it keeps recording.</p></li>
+    <li class="feature"><h3>Tags while you talk</h3><p>A bar under the call, with “À couper” (cut this) and “Moment fort” (highlight) to start with, nine buttons at most. One click or ⌥1 to ⌥9 and the tag lands on the exact second.</p></li>
+    <li class="feature"><h3>Transcription on your Mac</h3><p>Who says what, sentence by sentence, with your tags inline. It all runs on your Mac: no audio leaves it.</p></li>
+    <li class="feature"><h3>Ready for the edit</h3><p>An FCPXML timeline file for DaVinci Resolve and Final Cut, an XML one for Premiere, chapters and the list of tags. Every track starts from the same instant.</p></li>
+    <li class="feature"><h3>Plug in your agent</h3><p>The “Brancher un agent” (connect an agent) button copies what Claude Code, Codex or another agent needs to connect to the app, on your Mac. The agent sets up your tag bar and reads back your sessions.</p></li>
   </ul>
 </section>
 <section class="wrap section" id="shots" data-reveal aria-labelledby="shots-title">
   <h2 class="h2" id="shots-title">Screenshots</h2>
   <div class="shots">
-    <figure class="shot"><img src="../assets/shot-rec.jpg" width="1920" height="1200" alt="Recording in progress: the timer, each person&#x27;s track with its sound level, and the note “Enregistrement de secours actif” (safety recording on)." loading="lazy" decoding="async"><figcaption>During the call, you watch every track being recorded.</figcaption></figure>
+    <figure class="shot"><img src="../assets/shot-rec.jpg" width="1920" height="1200" alt="Recording in progress: the timer, each person&#x27;s track with its sound level, and the note “Enregistrement de secours actif” (safety recording on)." loading="lazy" decoding="async"><figcaption>During the call, you can see every track recording.</figcaption></figure>
     <figure class="shot"><img src="../assets/shot-tags.jpg" width="1920" height="1200" alt="The tag bar under the call, with the “À couper” and “Moment fort” buttons, and the list of tags placed so far." loading="lazy" decoding="async"><figcaption>One click to mark what to cut or keep. The app&#x27;s interface is in French.</figcaption></figure>
-    <figure class="shot"><img src="../assets/shot-files.jpg" width="1920" height="1200" alt="After you stop: the “Fichiers prêts” (files ready) list with one video and one audio file per person, the transcript and the timeline files." loading="lazy" decoding="async"><figcaption>At the end, everything sits in one folder.</figcaption></figure>
+    <figure class="shot"><img src="../assets/shot-files.jpg" width="1920" height="1200" alt="After you stop: the “Fichiers prêts” (files ready) list with one video and one audio file per person, the transcript and the timeline files." loading="lazy" decoding="async"><figcaption>After the call, everything sits in one folder.</figcaption></figure>
   </div>
 </section>
 <section class="wrap section" id="video" data-reveal aria-labelledby="video-title">
@@ -129,12 +208,13 @@ document.documentElement.classList.replace('no-js', 'js');
 </section>
 <section class="wrap section" id="faq" data-reveal aria-labelledby="faq-title">
   <h2 class="h2" id="faq-title">Frequently asked questions</h2>
-    <details class="qa"><summary>Is it free?</summary><p>Yes. No subscription, no account to create, no “pro” version.</p></details>
+    <details class="qa"><summary>Is it free?</summary><p>Yes. No subscription, no paid version, and the app does not ask you to create an account.</p></details>
     <details class="qa"><summary>Is this a Google app?</summary><p>No. Podcast Scraper is an independent project, not affiliated with Google. Google Meet is a trademark of Google.</p></details>
-    <details class="qa"><summary>What quality do I get?</summary><p>Whatever Meet delivers, never downscaled: so quality depends on each person&#x27;s connection and camera. The app asks Meet for its best quality and writes down the resolution it really received. Your own mic is kept raw at 48 kHz 24-bit.</p></details>
-    <details class="qa"><summary>Do my guests need to install anything?</summary><p>No, they join the Meet call as usual. Always tell them you are recording: Meet will not show it for you.</p></details>
-    <details class="qa"><summary>Where do my recordings go?</summary><p>Into the Movies &gt; Podcast Scraper folder on your Mac, and nowhere else. Transcription also runs on your Mac; its model (1.6 GB) is downloaded once, the first time you transcribe.</p></details>
-    <details class="qa"><summary>Does it work with my editing software?</summary><p>The app writes an FCPXML file (DaVinci Resolve, Final Cut) and an XML for Premiere. They follow the official formats, but the import has not yet been checked in each of these editors. The video and audio files themselves open anywhere.</p></details>
+        <details class="qa"><summary>Do I need a Google account?</summary><p>Not for the app. You enter the call as you would in a browser: as a guest with your name, once the host lets you in, or with the “Se connecter à Google” (sign in to Google) button. Joining as a guest has been checked on a real call; signing in to a Google account has not yet.</p></details>
+    <details class="qa"><summary>What quality do I get?</summary><p>Whatever Meet delivers, never downscaled, so it depends on each person&#x27;s connection and camera. The app asks Meet for its best quality and writes down the resolution it actually received. For sound, Meet only sends the three loudest voices at any moment. Your own mic is kept raw at 48 kHz 24-bit.</p></details>
+    <details class="qa"><summary>Do my guests need to install anything?</summary><p>No, they join the Meet call as usual. Always tell them you are recording: the app will not do it for you.</p></details>
+    <details class="qa"><summary>Where do my recordings go?</summary><p>Into the Movies &gt; Podcast Scraper folder on your Mac. The app sends them nowhere. Transcription also runs on your Mac; its model (1.6 GB) is downloaded once, the first time you transcribe.</p></details>
+    <details class="qa"><summary>Does it work with my editing software?</summary><p>The app writes an FCPXML file (DaVinci Resolve, Final Cut) and an XML file for Premiere. Importing these two files has not yet been checked in those editors. The video and audio files themselves are plain MP4 and WAV.</p></details>
     <details class="qa"><summary>Which Mac?</summary><p>A Mac with Apple silicon (M1 or newer) running macOS 13 or later. The app&#x27;s interface is in French.</p></details>
     <details class="qa"><summary>How do I uninstall it?</summary><p>Drag Podcast Scraper from Applications to the Trash. Your recordings stay in Movies &gt; Podcast Scraper.</p></details>
 </section>
