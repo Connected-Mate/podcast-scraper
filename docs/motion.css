@@ -1,1 +1,242 @@
-/* motion layer — owned by the motion agent */
+/* motion layer — owned by the motion agent
+   Vocabulary taken from the app (app/app.css): expo-out easing, the tick dial, the pulsing
+   record dot, the segmented level meter, the idle wave.
+   Rules: transform + opacity only · everything visible without JS · everything still with
+   prefers-reduced-motion · nothing hidden in print. */
+
+:root {
+  --m-out: cubic-bezier(.16, 1, .3, 1);      /* the app's --ease-out (expo) */
+  --m-quint: cubic-bezier(.23, 1, .32, 1);   /* house out-quint */
+  --m-amber: var(--amber-deep, oklch(0.7 0.13 68));   /* app amber, deepened to stay visible on cream */
+  --m-red: var(--red, oklch(0.66 0.21 27));           /* app record red */
+}
+@media (prefers-color-scheme: dark) {
+  :root { --m-amber: var(--amber, oklch(0.83 0.135 80)); }
+}
+
+/* ------------------------------------------------------------------ */
+/* 1 · Page-load choreography (CSS only: runs even if motion.js fails) */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes m-drop   { from { opacity: 0; transform: translate3d(0, -10px, 0); } }
+  @keyframes m-rise   { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+  @keyframes m-settle { from { opacity: 0; transform: translate3d(0, 44px, 0) scale(.965); } }
+  @keyframes m-word   { from { transform: translate3d(0, 118%, 0); } }
+  @keyframes m-fade   { from { opacity: 0; } }
+
+  .js .hero > * { animation: none; }                       /* take over from the skeleton stagger */
+  .js .top                  { animation: m-drop .6s var(--m-quint) both; }
+  .js .hero .badge          { animation: m-rise .65s var(--m-quint) 60ms both; }
+  .js .hero .display        { animation: m-rise .75s var(--m-quint) 120ms both; }
+  .js .hero .lede           { animation: m-rise .7s var(--m-quint) 300ms both; }
+  .js .hero .cta > *        { animation: m-rise .7s var(--m-quint) 390ms both; }
+  .js .hero .cta > * + *    { animation-delay: 450ms; }
+  .js .hero .fine           { animation: m-fade .7s var(--m-quint) 520ms both; }
+  .js .hero .hero__visual   { animation: m-settle .9s var(--m-out) 380ms both; transform-origin: 50% 0; }
+
+  /* title: line-by-line mask reveal, words rise out of their own line */
+  .js .hero .display.m-split { animation: none; }
+  .m-split .m-w  { display: inline-block; clip-path: inset(-.25em -.3em -.2em -.3em); }
+  .m-split.m-split--done .m-w { clip-path: none; }
+  .m-split .m-wi { display: inline-block; animation: m-word .8s var(--m-out) both; will-change: transform; }
+  .m-split.m-split--done .m-wi { will-change: auto; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2 · Scroll reveals — a different rhythm per section                 */
+/*     (.m-on is set by motion.js only when it took over the reveals)  */
+/* ------------------------------------------------------------------ */
+.m-on .will-reveal { opacity: 1; transform: none; transition: none; }
+.m-on [data-m] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity .8s var(--m-quint) var(--m-d, 0ms), transform .8s var(--m-quint) var(--m-d, 0ms);
+}
+.m-on [data-m="head"]  { transform: translate3d(0, 16px, 0); transition-duration: .7s; }
+.m-on [data-m="shot"]  { transform: translate3d(0, 40px, 0) scale(.955); transform-origin: 50% 100%; transition-duration: .9s; transition-timing-function: var(--m-out); }
+.m-on [data-m="panel"] { transform: translate3d(0, 30px, 0) scale(.975); transition-duration: .9s; transition-timing-function: var(--m-out); }
+.m-on [data-m="step"]  { transform: translate3d(-18px, 12px, 0); transition-duration: .7s; }
+.m-on [data-m="qa"]    { transform: translate3d(0, 12px, 0); transition-duration: .6s; }
+.m-on [data-m].m-in    { opacity: 1; transform: none; }
+
+/* features: the piece of the app's screen follows its sentence */
+.m-on [data-m] > .feature__ui { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .7s var(--m-quint) calc(var(--m-d, 0ms) + 180ms), transform .7s var(--m-quint) calc(var(--m-d, 0ms) + 180ms); }
+.m-on [data-m].m-in > .feature__ui { opacity: 1; transform: none; }
+
+/* screenshots that sit in a clipped frame also ease back inside it */
+.m-on [data-m="shot"][data-m-frame] img { transform: scale(1.07); transition: transform 1.2s var(--m-out) var(--m-d, 0ms); }
+.m-on [data-m="shot"][data-m-frame].m-in img { transform: none; }
+
+/* install steps: the number counts in just after its card */
+@keyframes m-count { from { opacity: 0; transform: translate3d(0, 55%, 0); } }
+.m-on [data-m="step"]::before { opacity: 0; }
+.m-on [data-m="step"].m-in::before { opacity: 1; animation: m-count .7s var(--m-out) calc(var(--m-d, 0ms) + 160ms) backwards; }
+
+/* ------------------------------------------------------------------ */
+/* 3 · Micro-interactions                                              */
+/* ------------------------------------------------------------------ */
+
+/* buttons: lift on hover (soft shadow fades in on a layer), press to .97.
+   Only real controls: the demo window keeps its own .btn look. */
+a.btn, button.btn { position: relative; transition: transform .22s var(--m-quint), background-color .2s, border-color .2s, color .2s; }
+a.btn::after, button.btn::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 12px 24px -12px oklch(0.3 0.05 62 / .55); opacity: 0; transition: opacity .25s var(--m-quint); pointer-events: none; }
+@media (hover: hover) {
+  a.btn:hover, button.btn:hover { transform: translate3d(0, -2px, 0); }
+  a.btn:hover::after, button.btn:hover::after { opacity: 1; }
+}
+a.btn:active, button.btn:active { transform: scale(.97); transition-duration: .1s; }
+a.btn:active::after, button.btn:active::after { opacity: 0; }
+
+/* download button: the app's tick dial sits around the arrow — it turns slowly, then
+   swings a quarter turn and lights up on hover while the arrow drops into the tray */
+.m-ico { position: relative; display: inline-grid; place-items: center; flex: none; }
+.m-ico svg { transition: transform .45s var(--m-out); }
+.m-ico__dial { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; opacity: .6; transform: scale(.94); transition: transform .7s var(--m-out), opacity .3s; pointer-events: none; }
+.m-ico__dial::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0 4deg, transparent 4deg 15deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+          mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: m-spin 24s linear infinite;
+}
+.m-ico__dial::after { content: ""; position: absolute; left: 50%; top: -1px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--m-red); animation: m-blink 1.6s ease-in-out infinite; }
+[data-download]:hover .m-ico__dial, [data-download]:focus-visible .m-ico__dial { opacity: 1; transform: scale(1) rotate(180deg); }
+[data-download]:hover .m-ico svg, [data-download]:focus-visible .m-ico svg { transform: translate3d(0, 2px, 0); }
+[data-download]:active .m-ico__dial { transform: scale(.9) rotate(210deg); transition-duration: .2s; }
+.cta [data-download] { gap: 14px; }
+
+/* brand mark: the icon is a dial — it turns a notch */
+.mark img { transition: transform .7s var(--m-out); }
+.mark:hover img, .mark:focus-visible img { transform: rotate(45deg); }
+.mark:active img { transform: rotate(45deg) scale(.94); transition-duration: .12s; }
+
+/* language switch: the pill grows in from the centre */
+.langs a { position: relative; z-index: 0; transition: transform .16s var(--m-quint), color .2s; }
+.langs a:hover { background: none; }
+.langs a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--paper); opacity: 0; transform: scale(.7); transition: opacity .2s, transform .3s var(--m-out); }
+.langs a:hover::before, .langs a:focus-visible::before { opacity: 1; transform: none; }
+.langs a:active { transform: scale(.94); }
+
+/* nav links: the underline draws in from the left and leaves to the right */
+.foot nav a, .capsule > a:not(.btn) { position: relative; text-decoration: none; }
+.foot nav a::before, .foot nav a::after, .capsule > a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1.5px; background: currentColor; pointer-events: none; }
+.foot nav a::before { height: 1px; background: var(--line-strong, currentColor); }
+.capsule > a:not(.btn)::after { left: 10px; right: 10px; }
+.foot nav a::after, .capsule > a:not(.btn)::after { transform: scaleX(0); transform-origin: 100% 50%; transition: transform .4s var(--m-out); }
+.foot nav a:hover::after, .foot nav a:focus-visible::after,
+.capsule > a:not(.btn):hover::after, .capsule > a:not(.btn):focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+/* screenshots: lift a little under the pointer */
+.shot img { transition: transform .6s var(--m-out); }
+@media (hover: hover) { .shot:hover img { transform: translate3d(0, -5px, 0) scale(1.012); } }
+
+/* FAQ: the chevron dips under the pointer and turns back while closing; the answer eases in
+   (height is driven by motion.js) */
+.qa summary::after { transition: transform .4s var(--m-out), border-color .2s; }
+@media (hover: hover) { .qa:not([open]) summary:hover::after { transform: translateY(0) rotate(45deg); } }
+.qa.m-closing summary::after { transform: translateY(-3px) rotate(45deg); }
+@keyframes m-answer { from { opacity: 0; transform: translate3d(0, -8px, 0); } }
+details[open] > :not(summary) { animation: m-answer .45s var(--m-out) 60ms both; }
+details.m-closing > :not(summary) { opacity: 0; transition: opacity .16s; animation: none; }
+details.m-sizing { overflow: hidden; }
+
+/* coffee: the cup steams, and leans in when you reach for the button */
+.coffee__icon { overflow: visible; transition: transform .6s var(--m-out); transform-origin: 40% 90%; }
+.coffee__icon path:last-child { transform-box: fill-box; animation: m-steam 2.6s ease-in-out infinite; }
+.coffee__panel:has(.btn:hover) .coffee__icon, .coffee__panel:has(.btn:focus-visible) .coffee__icon { transform: rotate(-10deg) scale(1.06); }
+@keyframes m-steam { 0% { opacity: 0; transform: translate3d(0, 3px, 0); } 35% { opacity: 1; } 100% { opacity: 0; transform: translate3d(0, -5px, 0); } }
+
+/* focus ring settles onto the control */
+@keyframes m-focus { from { outline-offset: 9px; outline-color: transparent; } }
+:focus-visible { animation: m-focus .3s var(--m-out); }
+
+/* "copied" confirmation */
+@keyframes m-pop { from { transform: scale(.92); } }
+[data-copy].m-pop { animation: m-pop .4s var(--m-out); }
+
+/* ------------------------------------------------------------------ */
+/* 4 · Looping brand motifs (decorative, aria-hidden, built by JS)     */
+/* ------------------------------------------------------------------ */
+@keyframes m-spin  { to { transform: rotate(360deg); } }
+@keyframes m-spin-back { to { transform: rotate(-360deg); } }
+@keyframes m-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes m-wave  { 0%, 100% { transform: scaleY(.14); } 50% { transform: scaleY(var(--peak, .8)); } }
+
+/* loops only run while on screen (.m-run) and while the tab is visible */
+.m-deco:not(.m-run) *, .m-deco:not(.m-run) *::before, .m-deco:not(.m-run) *::after,
+.m-tab-hidden .m-deco *, .m-tab-hidden .m-deco *::before, .m-tab-hidden .m-deco *::after { animation-play-state: paused !important; }
+
+/* hero: two tick dials turning behind the app window — one rises over its top edge in the free
+   space under the title, one shows in the right margin. Placed by motion.js, never behind text. */
+.m-sky { position: absolute; top: 0; left: 0; width: 100%; height: 0; overflow: hidden; overflow: clip; pointer-events: none; z-index: -1; animation: m-fade .7s var(--m-quint) .7s both; }
+.m-dial { position: absolute; left: 0; top: 0; width: var(--s, 0); height: var(--s, 0); border-radius: 50%; color: var(--ink); }
+.m-dial i { position: absolute; inset: 0; border-radius: 50%; will-change: transform; }
+.m-dial__ticks {
+  opacity: .34;
+  background: repeating-conic-gradient(currentColor 0 .55deg, transparent .55deg 5deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 24px), #000 calc(100% - 23px));
+          mask: radial-gradient(closest-side, transparent calc(100% - 24px), #000 calc(100% - 23px));
+  animation: m-spin 70s linear infinite;
+}
+.m-dial__major {
+  color: var(--m-amber);
+  background: repeating-conic-gradient(currentColor 0 1.1deg, transparent 1.1deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 40px), #000 calc(100% - 39px));
+          mask: radial-gradient(closest-side, transparent calc(100% - 40px), #000 calc(100% - 39px));
+  animation: m-spin 70s linear infinite;
+}
+.m-dial__inner {
+  inset: 15% !important; opacity: .26;
+  background: repeating-conic-gradient(currentColor 0 .7deg, transparent .7deg 3deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+          mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  animation: m-spin-back 100s linear infinite;
+}
+@media (max-width: 720px) {
+  .m-dial__ticks { -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 16px), #000 calc(100% - 15px)); mask: radial-gradient(closest-side, transparent calc(100% - 16px), #000 calc(100% - 15px)); }
+  .m-dial__major { -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 26px), #000 calc(100% - 25px)); mask: radial-gradient(closest-side, transparent calc(100% - 26px), #000 calc(100% - 25px)); }
+}
+
+/* section headings: a segmented level meter, alive like a voice (levels driven by JS) */
+.m-has-meter { position: relative; }
+.m-meter {
+  position: absolute; left: 0; bottom: calc(100% + 16px); width: 165px; height: 10px; overflow: hidden;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 7px);
+          mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 7px);
+  background: color-mix(in oklab, var(--ink) 16%, transparent);
+  pointer-events: none;
+}
+.m-meter--c { left: 50%; margin-left: -82.5px; }
+.m-meter i, .m-meter b { position: absolute; inset: 0; display: block; will-change: transform; }
+.m-meter i { overflow: hidden; transform: translate3d(-41.6667%, 0, 0); }
+.m-meter b { transform: translate3d(41.6667%, 0, 0); background: linear-gradient(90deg, var(--m-amber) 0 82.5%, var(--m-red) 82.5%); }
+
+/* coffee panel: the app's idle wave */
+.m-has-wave { position: relative; }
+.m-wave { position: absolute; right: clamp(28px, 6vw, 84px); top: 50%; height: 84px; margin-top: -42px; display: none; align-items: center; gap: 8px; pointer-events: none; }
+.m-wave i { width: 6px; height: 100%; border-radius: 3px; background: var(--m-amber); transform: scaleY(var(--peak, .5)); animation: m-wave 2.8s ease-in-out infinite; }
+.m-wave i:nth-child(1) { --peak: .34; animation-delay: -2.6s; }
+.m-wave i:nth-child(2) { --peak: .62; animation-delay: -2.2s; }
+.m-wave i:nth-child(3) { --peak: .9;  animation-delay: -1.8s; }
+.m-wave i:nth-child(4) { --peak: .55; animation-delay: -1.4s; }
+.m-wave i:nth-child(5) { --peak: 1;   animation-delay: -1s; background: var(--m-red); }
+.m-wave i:nth-child(6) { --peak: .7;  animation-delay: -.6s; }
+.m-wave i:nth-child(7) { --peak: .46; animation-delay: -.3s; }
+.m-wave i:nth-child(8) { --peak: .8;  animation-delay: -1.2s; }
+.m-wave i:nth-child(9) { --peak: .3;  animation-delay: -2s; }
+@media (min-width: 900px) { .m-wave { display: flex; } }
+
+/* ------------------------------------------------------------------ */
+/* 5 · Reduced motion: instant states, loops stopped · print: all shown */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .m-sky, [data-m], [data-m]::before, [data-m] > .feature__ui { opacity: 1 !important; transform: none !important; }
+  .btn:hover, .shot:hover img, .mark:hover img, .coffee__panel .coffee__icon { transform: none !important; }
+  .m-ico__dial { transform: none !important; }
+}
+@media print {
+  .m-deco, .m-ico__dial { display: none !important; }
+  [data-m], [data-m]::before, [data-m] > .feature__ui, .hero > *, .hero .cta > *, .hero .m-wi, .top { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .m-split .m-w { clip-path: none !important; }
+}
