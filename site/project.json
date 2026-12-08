@@ -14,7 +14,7 @@
     "fr": "Podcast Scraper, app Mac gratuite : enregistre ton appel Google Meet avec une vidéo et un son par personne, transcrit sur ton Mac et prépare le montage.",
     "en": "Podcast Scraper is a free Mac app that records a Google Meet call with one video and one audio file per person, transcribes on your Mac and prepares the edit."
   },
-  "badge": { "fr": "Gratuit · pour Mac à puce Apple", "en": "Free · for Apple silicon Macs" },
+  "badge": { "fr": "Gratuit · signée et notarisée par Apple", "en": "Free · signed and notarized by Apple" },
   "platform": { "fr": "macOS 13 ou plus récent · puce Apple (M1 et suivantes)", "en": "macOS 13 or later · Apple silicon (M1 and newer)" },
   "app_category": "MultimediaApplication",
   "source": "closed",
