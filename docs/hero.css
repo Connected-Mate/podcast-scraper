@@ -1,0 +1,547 @@
+/* Podcast Scraper site — the app's own components, for the live hero demo and the small UI details
+   in the features. Rules, sizes and colours are copied from the app (app/app.css); they are scoped under
+   .ps so they never leak into the page. Keyframes are prefixed ps- for the same reason.
+
+   .ps--night  the app's real palette (the app has one look: a warm studio console at night)
+   .ps--page   the same components on the page's paper, in light mode; the real palette in dark mode */
+
+.ps {
+  --amber: oklch(0.83 0.135 80);
+  --amber-deep: oklch(0.7 0.13 68);
+  --amber-ink: oklch(0.21 0.035 70);
+  --red: oklch(0.66 0.21 27);
+  --red-soft: oklch(0.66 0.21 27 / 0.16);
+  --safe: oklch(0.8 0.11 150);
+
+  --font-body: "Avenir Next", "Avenir", "Seravek", "Gill Sans", sans-serif;
+  --font-display: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, serif;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  --panel-w: 340px;
+  --top-h: 38px;
+  --bar-h: 64px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color: var(--ink);
+  font: 500 15px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.ps--night {
+  --bg: oklch(0.165 0.011 62);
+  --surface: oklch(0.2 0.013 62);
+  --raised: oklch(0.245 0.015 62);
+  --line: oklch(0.31 0.016 62);
+  --line-soft: oklch(0.26 0.014 62);
+  --ink: oklch(0.945 0.02 85);
+  --ink-2: oklch(0.78 0.025 78);
+  --ink-3: oklch(0.66 0.022 74);
+  --red-ink: oklch(0.82 0.12 27);
+  --meter-low: var(--ink);
+  --icon-accent: var(--amber);
+}
+
+/* Same components on paper. Text tones are darkened until they pass AA on the cream page. */
+.ps--page {
+  --bg: oklch(0.975 0.012 85);
+  --surface: oklch(0.99 0.008 85);
+  --raised: oklch(0.885 0.02 80);
+  --line: oklch(0.84 0.022 78);
+  --line-soft: oklch(0.9 0.018 80);
+  --ink: oklch(0.23 0.018 62);
+  --ink-2: oklch(0.42 0.022 68);
+  --ink-3: oklch(0.47 0.022 70);
+  --red-ink: oklch(0.5 0.19 27);
+  --safe: oklch(0.6 0.13 150);
+  --meter-low: oklch(0.34 0.02 62);
+  --icon-accent: oklch(0.56 0.13 62);
+}
+@media (prefers-color-scheme: dark) {
+  .ps--page {
+    --bg: oklch(0.165 0.011 62);
+    --surface: oklch(0.2 0.013 62);
+    --raised: oklch(0.245 0.015 62);
+    --line: oklch(0.31 0.016 62);
+    --line-soft: oklch(0.26 0.014 62);
+    --ink: oklch(0.945 0.02 85);
+    --ink-2: oklch(0.78 0.025 78);
+    --ink-3: oklch(0.66 0.022 74);
+    --red-ink: oklch(0.82 0.12 27);
+    --safe: oklch(0.8 0.11 150);
+    --meter-low: var(--ink);
+    --icon-accent: var(--amber);
+  }
+}
+
+.ps *, .ps *::before, .ps *::after { box-sizing: border-box; }
+.ps h2, .ps p, .ps ul { margin: 0; }
+.ps ul { padding: 0; list-style: none; }
+.ps [hidden] { display: none !important; }
+.ps :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 0; }
+
+/* ---------- The window ---------- */
+
+.demo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  grid-template-rows: var(--top-h) minmax(0, 1fr) var(--bar-h);
+  height: 780px;
+  background: var(--bg);
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ps .chrome {
+  height: var(--top-h);
+  display: flex;
+  align-items: center;
+  padding-left: 84px; /* clears the traffic lights */
+}
+.ps .brand {
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+/* The Mac's window buttons, as they look on a window that is not in front. */
+.demo-lights {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  display: flex;
+  gap: 8px;
+}
+.demo-lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+
+/* ---------- The call, on the left ---------- */
+
+.demo-meet {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  overflow: hidden;
+}
+.demo-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.demo-tile .avatar { width: 72px; height: 72px; font-size: 28px; }
+.demo-tile-name {
+  position: absolute;
+  left: var(--space-md);
+  bottom: var(--space-sm);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+/* The real picture of the call. assets/hero.jpg is a capture of the whole window (1360 × 850 points):
+   the call fills its left 1020 points, between the 38-point top strip and the 64-point tag bar.
+   Only that part is shown here, scaled to cover this area; the panel and the tag bar beside it are live. */
+.demo-meet { container-type: size; }
+.demo-meet-shot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(133.34cqw, 181.82cqh); /* 1360/1020 of the width, or 850/748 × 1.6 of the height */
+  height: auto;
+  max-width: none;
+  transform: translate(-37.5%, -48.47%); /* centre of the call inside the capture: 510/1360, 412/850 */
+}
+.demo-meet-shot.is-missing { display: none; }
+
+.ps .avatar {
+  display: grid;
+  place-items: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--raised);
+  font: 600 13px/1 var(--font-body);
+  color: var(--ink-2);
+}
+
+/* ---------- Tag bar (under the Meet view) ---------- */
+
+.ps .tagbar {
+  grid-column: 1;
+  grid-row: 3;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: 0 var(--space-lg);
+  border-top: 1px solid var(--line-soft);
+}
+.ps .tag-buttons {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 2px;
+}
+.ps .tag-btn {
+  --tag: var(--amber);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 40px;
+  margin: 0;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: inherit;
+  font: 600 14px/1 var(--font-body);
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), border-color 160ms, background-color 160ms, opacity 200ms;
+}
+.ps button.tag-btn { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ps button.tag-btn:hover { border-color: var(--tag); }
+.ps button.tag-btn:active { transform: scale(0.96); }
+.ps button.tag-btn:focus-visible { border-radius: 20px; }
+.ps .tag-dot {
+  flex: none;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--tag);
+}
+.ps .tag-label { max-width: 160px; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; } /* 1.4, not the app's 1: keeps the accent of « À » */
+.ps .tag-key {
+  font: 500 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.ps .tag-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--tag);
+  opacity: 0;
+  pointer-events: none;
+}
+.ps .tag-btn.is-hit::after { animation: ps-tag-hit 620ms var(--ease-out); }
+.ps .tag-toast {
+  flex: none;
+  margin-left: auto;
+  font: 600 14px/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 240ms, transform 240ms var(--ease-out);
+}
+.ps .tag-toast.is-shown { opacity: 1; transform: none; }
+
+/* ---------- Panel ---------- */
+
+.ps .panel {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: var(--top-h) minmax(0, 1fr);
+  background: var(--surface);
+  border-left: 1px solid var(--line-soft);
+}
+.ps .panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0 var(--space-xl);
+}
+.ps .status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-ink);
+}
+.ps .status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--red);
+  animation: ps-blink 1.6s ease-in-out infinite;
+}
+.ps .stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg) var(--space-xl) var(--space-xl);
+}
+.ps .view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ps .list-title {
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.ps .count {
+  margin-left: var(--space-sm);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons and links */
+.ps .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  width: 100%;
+  height: 48px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  flex-shrink: 0;
+  font: 600 16px/1 var(--font-body);
+  transform: none;
+}
+.ps .btn-stop {
+  height: 56px;
+  background: var(--ink);
+  color: oklch(0.2 0.02 62);
+  font-size: 17px;
+}
+/* The page's own button effects stop at the window's edge. */
+.ps .btn::before, .ps .btn::after { content: none; }
+.ps .btn:hover, .ps .btn:active { transform: none; box-shadow: none; }
+.ps .stop-glyph { width: 14px; height: 14px; border-radius: 3px; background: var(--red); }
+.ps .link {
+  align-self: flex-start;
+  padding: var(--space-sm) 0;
+  font: 500 14px/1.2 var(--font-body);
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.ps .link-agent { align-self: center; padding: var(--space-xs) 0; font-size: 13px; white-space: nowrap; }
+.ps .link-marker { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.ps .link-marker::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 2px;
+  background: var(--amber);
+  transform: rotate(45deg);
+}
+
+.ps .safe {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.ps .safe-mark {
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--safe);
+  animation: ps-blink 3.2s ease-in-out infinite;
+}
+
+/* Recording */
+.ps .rec-flag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  font: 600 14px/1 var(--font-body);
+  color: var(--red-ink);
+}
+.ps .pulse {
+  position: relative;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.ps .pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--red);
+  animation: ps-ring 1.8s var(--ease-out) infinite;
+}
+.ps .timer {
+  margin-top: var(--space-md);
+  font: 400 56px/1 var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+}
+
+.ps .tracks {
+  flex: 1 1 auto;
+  min-height: 96px;
+  margin: var(--space-xl) calc(var(--space-sm) * -1) 0;
+  padding: 0 var(--space-sm);
+  overflow: hidden;
+}
+.ps .track {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  column-gap: var(--space-md);
+  row-gap: 6px;
+  align-items: center;
+  padding: 10px 0;
+}
+.ps .track + .track { border-top: 1px solid var(--line-soft); }
+.ps .track-icon { width: 20px; height: 20px; color: var(--ink-2); }
+.ps .track-icon svg, .ps .asset-icon svg { display: block; width: 100%; height: 100%; }
+.ps .track-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps .track-kind { margin-left: 6px; font-size: 13px; color: var(--ink-3); }
+.ps .track-size { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* Level meter: 28 segments, lit from the left. --lvl (0–1) is written by hero.js. */
+.ps .meter {
+  --lvl: 0;
+  --seg: repeating-linear-gradient(90deg, #000 0 calc(100% / 28 - 2px), transparent calc(100% / 28 - 2px) calc(100% / 28));
+  grid-column: 2 / 4;
+  position: relative;
+  display: block;
+  height: 8px;
+  background: var(--raised);
+  -webkit-mask: var(--seg);
+          mask: var(--seg);
+}
+.ps .meter i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--meter-low) 0 62%, var(--amber) 62% 86%, var(--red) 86%);
+  clip-path: inset(0 calc(100% - var(--lvl) * 100%) 0 0);
+}
+/* Tracks with no sound level (picture, screen): a quiet travelling light shows data is flowing. */
+.ps .meter.is-flow i {
+  clip-path: none;
+  background: linear-gradient(90deg, transparent 0, var(--ink-2) 50%, transparent 100%) 0 0 / 40% 100% no-repeat;
+  animation: ps-flow 2.2s linear infinite;
+}
+
+.ps .rec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-md);
+  padding-top: var(--space-md);
+}
+.ps .rec-actions .btn-stop { margin-top: var(--space-md); }
+
+/* Tags of the session, in the panel */
+.ps .tags-block { flex: none; padding-top: var(--space-lg); }
+.ps .tag-list {
+  max-height: 132px;
+  margin-top: var(--space-xs);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.ps .tag-row {
+  --tag: var(--amber);
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 6px 0;
+  font-size: 14px;
+}
+.ps .tag-row + .tag-row { border-top: 1px solid var(--line-soft); }
+.ps .tag-row.is-new { animation: ps-view-in 360ms var(--ease-out) both; }
+.ps .tag-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps .tag-row-time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+
+/* Files, after the stop */
+.ps .asset {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-sm) 0;
+}
+.ps .asset + .asset { border-top: 1px solid var(--line-soft); }
+.ps .asset-icon { grid-row: 1 / 3; width: 20px; height: 20px; color: var(--icon-accent); }
+.ps .asset-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+.ps .asset-kind { font-size: 13px; line-height: 1.3; color: var(--ink-3); }
+
+/* ---------- Narrower screens: the call shrinks first, the panel keeps its real size ---------- */
+
+@media (max-width: 1099px) {
+  .demo { height: 760px; }
+  .ps .tag-key { display: none; }
+  .demo-meet { grid-template-columns: 1fr; align-content: center; }
+  .demo-tile { aspect-ratio: 16 / 10; }
+}
+
+/* ---------- Phone: the panel and the tag bar, stacked ---------- */
+
+@media (max-width: 719px) {
+  .demo { display: flex; flex-direction: column; height: auto; }
+  .demo-meet { display: none; }
+  .ps .panel { order: 1; display: block; border-left: 0; border-top: 1px solid var(--line-soft); }
+  .ps .panel-top { height: var(--top-h); padding: 0 var(--space-lg); }
+  .ps .stage { padding: var(--space-sm) var(--space-lg) var(--space-lg); }
+  .demo .timer { font-size: 48px; }
+  .demo .tracks { flex: none; min-height: 0; margin-top: var(--space-lg); }
+  .ps .rec-actions { display: none; }
+  .demo .tag-list { max-height: 99px; }
+  .ps .tagbar { order: 2; height: auto; padding: var(--space-sm) var(--space-lg); background: var(--bg); }
+  .demo .tag-buttons { flex: 1 1 auto; padding: 2px; }
+  .demo .tag-buttons li { flex: 1 1 0; min-width: 0; }
+  .demo .tag-btn { height: 48px; width: 100%; justify-content: center; }
+  .demo .tag-key { display: none; }
+  /* No room for the note beside the buttons: the new line in the list just above says it. */
+  .ps .tag-toast { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes ps-view-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ps-ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes ps-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes ps-tag-hit { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.18, 1.5); } }
+@keyframes ps-flow { from { background-position-x: -45%; } to { background-position-x: 145%; } }
+
+/* Off screen or tab hidden: hero.js sets this so nothing keeps running for nobody. */
+.ps.is-paused *, .ps.is-paused *::before, .ps.is-paused *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ps *, .ps *::before, .ps *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .ps *, .ps *::before, .ps *::after { animation: none !important; }
+}
