@@ -172,12 +172,14 @@ try {
   <p class="fine">macOS 13 ou plus récent · puce Apple (M1 et suivantes)</p>
   <p class="fine" data-download-note hidden></p>
   <figure class="hero__visual">
+    <p class="demo-label">Démonstration · invités fictifs</p>
     <div class="ps ps--night demo" data-demo role="group" aria-label="Démonstration interactive de l'app">
       <div class="chrome" aria-hidden="true"><span class="demo-lights"><i></i><i></i><i></i></span><span class="brand">Podcast Scraper</span></div>
       <div class="demo-meet">
-        <div class="demo-tile" aria-hidden="true"><span class="avatar">C</span><span class="demo-tile-name">Camille</span></div>
-        <div class="demo-tile" aria-hidden="true"><span class="avatar">H</span><span class="demo-tile-name">Hugo</span></div>
-        <img class="demo-meet-shot" src="assets/hero.jpg" width="1920" height="1200" alt="Podcast Scraper pendant un enregistrement : l&#x27;appel Meet à gauche, les pistes de chaque personne et la barre de repères." fetchpriority="high" decoding="async">
+        <div class="demo-tile" aria-hidden="true"><img class="demo-tile-pic" src="assets/demo-camille.jpg" width="640" height="360" alt="" decoding="async"><span class="demo-tile-name">Camille</span></div>
+        <div class="demo-tile" aria-hidden="true"><img class="demo-tile-pic" src="assets/demo-hugo.jpg" width="640" height="360" alt="" decoding="async"><span class="demo-tile-name">Hugo</span></div>
+        <div class="demo-tile" aria-hidden="true"><img class="demo-tile-pic" src="assets/demo-ines.jpg" width="640" height="360" alt="" decoding="async"><span class="demo-tile-name">Inès</span></div>
+        <div class="demo-tile" aria-hidden="true"><img class="demo-tile-pic" src="assets/demo-lea.jpg" width="640" height="360" alt="" decoding="async"><span class="demo-tile-name">Léa</span></div>
       </div>
       <section class="tagbar" aria-label="Tags">
         <ul class="tag-buttons">
@@ -227,9 +229,9 @@ try {
 <section class="wrap section" id="shots" data-reveal aria-labelledby="shots-title">
   <h2 class="h2" id="shots-title">En images</h2>
   <div class="shots">
-    <figure class="shot"><img src="assets/shot-rec.jpg" width="1920" height="1200" alt="Enregistrement en cours : le chrono, les pistes de chaque personne avec leur niveau sonore, et la mention « Enregistrement de secours actif »." loading="lazy" decoding="async"><figcaption>Pendant l&#x27;appel, tu vois chaque piste s&#x27;enregistrer.</figcaption></figure>
-    <figure class="shot"><img src="assets/shot-tags.jpg" width="1920" height="1200" alt="La barre de repères sous l&#x27;appel, avec les boutons « À couper » et « Moment fort », et la liste des repères posés." loading="lazy" decoding="async"><figcaption>Un clic pour marquer ce qu&#x27;il faudra couper ou garder.</figcaption></figure>
-    <figure class="shot"><img src="assets/shot-files.jpg" width="1920" height="1200" alt="Après l&#x27;arrêt : la liste « Fichiers prêts » avec une vidéo et un son par personne, la transcription et les fichiers de montage." loading="lazy" decoding="async"><figcaption>Après l&#x27;appel, tout est rangé dans un seul dossier.</figcaption></figure>
+    <figure class="shot"><picture><source srcset="assets/shot-idle.webp" type="image/webp"><img src="assets/shot-idle.jpg" width="1920" height="1200" alt="L&#x27;écran d&#x27;accueil de Podcast Scraper : à droite, le champ « Colle le lien Meet », le bouton Rejoindre et la liste des enregistrements passés ; à gauche, la page d&#x27;accueil de Google Meet ; en bas, la barre de tags." loading="lazy" decoding="async"></picture><figcaption>Tu colles ton lien Meet, tu cliques sur Rejoindre.</figcaption></figure>
+    <figure class="shot"><picture><source srcset="assets/shot-tags.webp" type="image/webp"><img src="assets/shot-tags.jpg" width="1920" height="1200" alt="Un enregistrement rouvert après l&#x27;appel : le bouton « Préparer le montage » et la liste des six tags posés, « Moment fort » et « À couper », chacun avec son heure. Session de démonstration." loading="lazy" decoding="async"></picture><figcaption>Après l&#x27;appel, tu retrouves tes tags à la seconde près.</figcaption></figure>
+    <figure class="shot"><picture><source srcset="assets/shot-files.webp" type="image/webp"><img src="assets/shot-files.jpg" width="1920" height="1200" alt="Après « Préparer le montage » : la liste « Fichiers prêts » (20 fichiers), avec une vidéo et un son par personne et les chapitres, puis le bouton « Ouvrir le dossier » et les tags. Session de démonstration avec des invités fictifs." loading="lazy" decoding="async"></picture><figcaption>Un clic sur Préparer le montage, et tout est rangé dans un seul dossier.</figcaption></figure>
   </div>
 </section>
 <section class="wrap section" id="video" data-reveal aria-labelledby="video-title">

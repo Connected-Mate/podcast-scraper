@@ -135,7 +135,7 @@
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: center;
+  align-content: center;
   gap: var(--space-md);
   padding: var(--space-md) var(--space-lg);
   overflow: hidden;
@@ -144,7 +144,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   background: var(--surface);
   overflow: hidden;
@@ -152,25 +152,16 @@
 .demo-tile .avatar { width: 72px; height: 72px; font-size: 28px; }
 .demo-tile-name {
   position: absolute;
-  left: var(--space-md);
+  left: var(--space-sm);
   bottom: var(--space-sm);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: oklch(0.165 0.011 62 / 0.72);
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--ink);
 }
-/* The real picture of the call. assets/hero.jpg is a capture of the whole window (1360 × 850 points):
-   the call fills its left 1020 points, between the 38-point top strip and the 64-point tag bar.
-   Only that part is shown here, scaled to cover this area; the panel and the tag bar beside it are live. */
-.demo-meet { container-type: size; }
-.demo-meet-shot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(133.34cqw, 181.82cqh); /* 1360/1020 of the width, or 850/748 × 1.6 of the height */
-  height: auto;
-  max-width: none;
-  transform: translate(-37.5%, -48.47%); /* centre of the call inside the capture: 510/1360, 412/850 */
-}
-.demo-meet-shot.is-missing { display: none; }
+/* Demo guests: portraits of fictional people, made for this demo. */
+.demo-tile-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .ps .avatar {
   display: grid;
@@ -503,8 +494,7 @@
 @media (max-width: 1099px) {
   .demo { height: 760px; }
   .ps .tag-key { display: none; }
-  .demo-meet { grid-template-columns: 1fr; align-content: center; }
-  .demo-tile { aspect-ratio: 16 / 10; }
+  .demo-meet { gap: var(--space-sm); padding: var(--space-sm); }
 }
 
 /* ---------- Phone: the panel and the tag bar, stacked ---------- */

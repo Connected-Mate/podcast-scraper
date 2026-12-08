@@ -8,13 +8,6 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var demo = document.querySelector('[data-demo]');
 
-  // The picture of the call: if the file is not there, the neutral tiles under it stay visible.
-  document.querySelectorAll('.demo-meet-shot').forEach(function (img) {
-    var missing = function () { img.classList.add('is-missing'); };
-    if (img.complete && !img.naturalWidth) missing();
-    img.addEventListener('error', missing);
-  });
-
   // ---------- Same formatters as the app ----------
   function pad(n) { return String(n).padStart ? String(n).padStart(2, '0') : (n < 10 ? '0' + n : String(n)); }
   function clock(ms) {

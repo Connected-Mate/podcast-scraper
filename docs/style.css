@@ -143,6 +143,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   margin: clamp(40px, 5vw, 72px) 0 0;
 }
 .hero__visual .demo { box-shadow: var(--shadow-window); }
+.demo-label { margin: 0 0 var(--space-sm); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .demo-hint { margin: var(--space-lg) 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
 .no-js .demo-hint { display: none; }
 
