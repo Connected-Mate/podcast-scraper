@@ -254,6 +254,17 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .shot img, .shot:not(:first-child) img { border-radius: 8px; }
 }
 
+/* Screenshots as three tall captures of the app's panel (680 × 1700, shown at the panel's real width at most). */
+.shots--panels .shot, .shots--panels .shot:first-child { grid-column: span 4; }
+.shots--panels .shot:nth-child(3) { margin-top: 0; }
+.shots--panels .shot img, .shots--panels .shot:not(:first-child) img { display: block; max-width: 340px; aspect-ratio: 2 / 5; border-radius: 10px; }
+.shots--panels .shot figcaption { max-width: 340px; }
+@media (max-width: 719px) {
+  .shots--panels .shot, .shots--panels .shot:first-child { grid-column: 1 / -1; }
+  .shots--panels .shot img, .shots--panels .shot:not(:first-child) img { max-width: min(340px, 100%); margin-inline: auto; border-radius: 8px; }
+  .shots--panels .shot figcaption { margin-inline: auto; }
+}
+
 .video__frame { border-radius: var(--radius); overflow: hidden; background: var(--night); box-shadow: var(--shadow-window); }
 .video__frame video { width: 100%; aspect-ratio: 16 / 9; }
 .video__text { margin-top: var(--space-lg); color: var(--muted); font-size: 0.9375rem; }
