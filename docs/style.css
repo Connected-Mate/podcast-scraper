@@ -186,7 +186,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   text-wrap: balance;
 }
 
-/* Features: seven things, not seven boxes. Two lead the page with a piece of the real screen,
+/* Features: eleven things, not eleven boxes. Two lead the page with a piece of the real screen,
    the others sit on a ruled line; the widths change from row to row. */
 .features {
   list-style: none; padding: 0; margin: 0;
@@ -206,6 +206,10 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .feature:nth-child(5) { grid-column: 1 / span 4; }
 .feature:nth-child(6) { grid-column: 5 / span 4; }
 .feature:nth-child(7) { grid-column: 9 / span 4; }
+.feature:nth-child(8) { grid-column: 1 / span 5; }
+.feature:nth-child(9) { grid-column: 7 / span 6; }
+.feature:nth-child(10) { grid-column: 1 / span 7; }
+.feature:nth-child(11) { grid-column: 9 / span 4; }
 /* A piece of the app's screen under the words. Not a card: it is the object the sentence talks about. */
 .feature__ui { margin-top: var(--space-xl); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--line-soft); }
 .feature__ui--bare { padding: 0; background: none; box-shadow: none; }
@@ -213,7 +217,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .feature__ui .tag-buttons { flex-wrap: wrap; padding: var(--space-sm) 0; }
 .feature__ui .tag-list { max-height: none; overflow: visible; margin: 0; border-top: 1px solid var(--line-soft); }
 .feature__ui .link { display: inline-block; padding: 0; font-size: 14px; }
-.feature:nth-child(4) .feature__ui { max-width: 420px; }
+.feature:nth-child(4) .feature__ui, .feature:nth-child(9) .feature__ui, .feature:nth-child(10) .feature__ui { max-width: 420px; }
 
 @media (max-width: 899px) {
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -254,11 +258,18 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .shot img, .shot:not(:first-child) img { border-radius: 8px; }
 }
 
+/* The whole window after a recording (2400 × 1666): shown whole, never cropped. */
+.shots--screen { margin-bottom: clamp(40px, 5vw, 72px); }
+.shots--screen .shot img { aspect-ratio: 36 / 25; }
+
 /* Screenshots as three tall captures of the app's panel (680 × 1700, shown at the panel's real width at most). */
 .shots--panels .shot, .shots--panels .shot:first-child { grid-column: span 4; }
 .shots--panels .shot:nth-child(3) { margin-top: 0; }
 .shots--panels .shot img, .shots--panels .shot:not(:first-child) img { display: block; max-width: 340px; aspect-ratio: 2 / 5; border-radius: 10px; }
 .shots--panels .shot figcaption { max-width: 340px; }
+/* Four panels: one row on a wide screen, two by two below. */
+.shots--four .shot, .shots--four .shot:first-child { grid-column: span 6; }
+@media (min-width: 1000px) { .shots--four .shot, .shots--four .shot:first-child { grid-column: span 3; } }
 @media (max-width: 719px) {
   .shots--panels .shot, .shots--panels .shot:first-child { grid-column: 1 / -1; }
   .shots--panels .shot img, .shots--panels .shot:not(:first-child) img { max-width: min(340px, 100%); margin-inline: auto; border-radius: 8px; }

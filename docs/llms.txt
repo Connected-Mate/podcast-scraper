@@ -5,18 +5,21 @@
 ## Facts (EN)
 
 - What it does: you paste a Google Meet link, join the call inside the app and click Record. After the call it prepares one MP4 video (H.264) and one WAV audio file per person, the screen share, a full mix, a transcript, chapters, the list of tags, and timeline files (FCPXML for DaVinci Resolve and Final Cut, XML for Premiere).
-- Who speaks is taken from Meet's own signalling. Your own microphone is also kept raw at 48 kHz 24-bit.
+- Who speaks is taken from Meet's own signalling. Voices are kept uncompressed at 48 kHz 24-bit; your own microphone is also kept apart, raw.
+- Your own camera and your own screen share are recorded at their source size. Guests are recorded at the picture Meet sends (720p most of the time).
+- Voices are cleaned automatically when the edit is prepared (background noise reduced, level evened out); the original voices are kept untouched in the session folder.
+- After the edit is prepared, a review timeline replaces the call: one lane per person, the screen share, the tags, a "Qui a dit quoi" (who said what) list of sentences, and a preview that jumps to the sentence you click.
 - A safety recording of the whole call runs alongside. If Meet crashes or reloads, the app rejoins and resumes on its own.
 - Tags during the call: a bar under the call ("À couper", "Moment fort" by default, nine buttons at most), one click or Option+1 to Option+9.
 - Transcription runs on the Mac; no audio leaves it. Its model (1.6 GB) is downloaded once, at the first transcription.
 - Recordings are saved in the Movies > Podcast Scraper folder of the Mac. The app sends them nowhere.
-- A coding agent (Claude Code, Codex or another MCP-compatible agent) can be connected locally to set up the tag bar and read sessions.
+- A coding agent (Claude Code, Codex or another MCP-compatible agent) can be connected locally to set up the tag bar and read sessions. The app itself has no AI: the connected agent picks the moments and renders the ready-made formats (full episode for YouTube, vertical shorts with burned-in captions, square, portrait and landscape extracts, audiogram, audio episode), which then show up in the app's "Formats" block. The agent also writes the YouTube chapters (checked by the app against YouTube's rules) and makes the YouTube thumbnail from a frame of the recording.
 - Price: free, no subscription, no account to create in the app.
-- Limits: quality is capped by what Meet sends (Meet only transmits the three loudest voices at any moment). Importing the timeline files into DaVinci Resolve, Final Cut and Premiere has not yet been checked in those editors. The app's interface is in French only. Guests are not told by the app that they are recorded: tell them yourself.
+- Limits: guests' quality is capped by what Meet sends (720p picture most of the time; Meet only transmits the three loudest voices at any moment). Renders, chapters and the thumbnail need a connected agent. Importing the timeline files into DaVinci Resolve, Final Cut and Premiere has not yet been checked in those editors. The app's interface is in French only. Guests are not told by the app that they are recorded: tell them yourself.
 
 ## En bref (FR)
 
-Podcast Scraper est une app Mac gratuite (macOS 13 ou plus récent, puce Apple) de Connected Mate. Elle enregistre un appel Google Meet piste par piste : une vidéo et un son par personne, le partage d'écran, plus un enregistrement de secours de tout l'appel. Après l'appel, elle prépare la transcription (faite sur le Mac), les chapitres, la liste des repères et des fichiers de montage (FCPXML pour DaVinci Resolve et Final Cut, XML pour Premiere). Limites : la qualité est celle que Meet envoie ; l'import des fichiers de montage n'a pas encore été vérifié dans ces logiciels ; l'interface est en français ; projet indépendant, sans lien avec Google.
+Podcast Scraper est une app Mac gratuite (macOS 13 ou plus récent, puce Apple) de Connected Mate. Elle enregistre un appel Google Meet piste par piste : une vidéo et un son par personne, le partage d'écran, plus un enregistrement de secours de tout l'appel. Ta caméra et ton partage d'écran sont enregistrés à leur taille d'origine, les voix sans compression. Après l'appel, elle nettoie les voix (les originaux sont gardés), prépare la transcription (faite sur le Mac), les chapitres, la liste des repères et des fichiers de montage (FCPXML pour DaVinci Resolve et Final Cut, XML pour Premiere), puis affiche une timeline pour tout revoir, avec « Qui a dit quoi ». Un agent branché (Claude Code, Codex…) fabrique les formats prêts à publier (épisode complet pour YouTube, vidéos courtes verticales sous-titrées, extraits, épisode audio), les chapitres et la miniature YouTube. Limites : pour les invités, la qualité est celle que Meet envoie (720p le plus souvent) ; l'import des fichiers de montage n'a pas encore été vérifié dans ces logiciels ; l'interface est en français ; projet indépendant, sans lien avec Google.
 
 ## Links
 
