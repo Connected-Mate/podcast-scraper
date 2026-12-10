@@ -2,19 +2,21 @@
    in the features. Rules, sizes and colours are copied from the app (app/app.css); they are scoped under
    .ps so they never leak into the page. Keyframes are prefixed ps- for the same reason.
 
-   .ps--night  the app's real palette (the app has one look: a warm studio console at night)
-   .ps--page   the same components on the page's paper, in light mode; the real palette in dark mode */
+   .ps--night  the app's palette in the brand « Chacun sa piste »: Nuit de studio, Vert profond, Craie, Vert d'eau
+   .ps--page   the same components on the page's Craie ground, in light mode; the app palette in dark mode
+   Recording keeps its red: red = recording, everywhere. Ratios are listed next to each text tone. */
 
 .ps {
-  --amber: oklch(0.83 0.135 80);
-  --amber-deep: oklch(0.7 0.13 68);
-  --amber-ink: oklch(0.21 0.035 70);
-  --red: oklch(0.66 0.21 27);
-  --red-soft: oklch(0.66 0.21 27 / 0.16);
-  --safe: oklch(0.8 0.11 150);
+  --primary: #4CF0C2;      /* Vert d'eau */
+  --accent: #A7E944;       /* Pistache: "Moment fort" */
+  --primary-ink: #031B14;
+  --red: #FF5C5C;
+  --red-soft: rgb(255 92 92 / 0.16);
+  --safe: #4CF0C2;
 
-  --font-body: "Avenir Next", "Avenir", "Seravek", "Gill Sans", sans-serif;
-  --font-display: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-detail: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --space-xs: 4px;
   --space-sm: 8px;
@@ -38,48 +40,51 @@
 }
 
 .ps--night {
-  --bg: oklch(0.165 0.011 62);
-  --surface: oklch(0.2 0.013 62);
-  --raised: oklch(0.245 0.015 62);
-  --line: oklch(0.31 0.016 62);
-  --line-soft: oklch(0.26 0.014 62);
-  --ink: oklch(0.945 0.02 85);
-  --ink-2: oklch(0.78 0.025 78);
-  --ink-3: oklch(0.66 0.022 74);
-  --red-ink: oklch(0.82 0.12 27);
-  --meter-low: var(--ink);
-  --icon-accent: var(--amber);
+  --bg: #031B14;           /* Nuit de studio — the app's own values (app/app.css, "Brand:" commit) */
+  --surface: #072219;
+  --raised: #133B2F;       /* Vert profond */
+  --line: #1F4B3E;
+  --line-soft: #11312A;
+  --ink: #EBF4F1;          /* Craie */
+  --ink-2: #A9C3BA;
+  --ink-3: #86A399;
+  --red-ink: #FF8F8A;
+  --meter-low: var(--primary);
+  --meter-mid: var(--ink);
+  --icon-accent: var(--primary);
 }
 
 /* Same components on paper. Text tones are darkened until they pass AA on the cream page. */
 .ps--page {
-  --bg: oklch(0.975 0.012 85);
-  --surface: oklch(0.99 0.008 85);
-  --raised: oklch(0.885 0.02 80);
-  --line: oklch(0.84 0.022 78);
-  --line-soft: oklch(0.9 0.018 80);
-  --ink: oklch(0.23 0.018 62);
-  --ink-2: oklch(0.42 0.022 68);
-  --ink-3: oklch(0.47 0.022 70);
-  --red-ink: oklch(0.5 0.19 27);
-  --safe: oklch(0.6 0.13 150);
-  --meter-low: oklch(0.34 0.02 62);
-  --icon-accent: oklch(0.56 0.13 62);
+  --bg: #EBF4F1;           /* Craie */
+  --surface: #F5FAF8;
+  --raised: #CBDDD6;
+  --line: #B9CFC7;
+  --line-soft: #D6E6E0;
+  --ink: #031B14;          /* 16.0:1 on Craie, 17.0:1 on surface */
+  --ink-2: #133B2F;        /* Vert profond: 11.1:1, 11.8:1 */
+  --ink-3: #3D5C51;        /* 6.6:1, 7.0:1 */
+  --red-ink: #B7191C;      /* 5.9:1, 6.3:1 */
+  --safe: #133B2F;
+  --meter-low: #133B2F;
+  --meter-mid: #4CF0C2;
+  --icon-accent: #133B2F;
 }
 @media (prefers-color-scheme: dark) {
   .ps--page {
-    --bg: oklch(0.165 0.011 62);
-    --surface: oklch(0.2 0.013 62);
-    --raised: oklch(0.245 0.015 62);
-    --line: oklch(0.31 0.016 62);
-    --line-soft: oklch(0.26 0.014 62);
-    --ink: oklch(0.945 0.02 85);
-    --ink-2: oklch(0.78 0.025 78);
-    --ink-3: oklch(0.66 0.022 74);
-    --red-ink: oklch(0.82 0.12 27);
-    --safe: oklch(0.8 0.11 150);
-    --meter-low: var(--ink);
-    --icon-accent: var(--amber);
+    --bg: #031B14;
+    --surface: #072219;
+    --raised: #133B2F;
+    --line: #1F4B3E;
+    --line-soft: #11312A;
+    --ink: #EBF4F1;
+    --ink-2: #A9C3BA;
+    --ink-3: #86A399;
+    --red-ink: #FF8F8A;
+    --safe: #4CF0C2;
+    --meter-low: var(--primary);
+    --meter-mid: var(--ink);
+    --icon-accent: var(--primary);
   }
 }
 
@@ -87,7 +92,7 @@
 .ps h2, .ps p, .ps ul { margin: 0; }
 .ps ul { padding: 0; list-style: none; }
 .ps [hidden] { display: none !important; }
-.ps :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 0; }
+.ps :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 0; }
 
 /* ---------- The window ---------- */
 
@@ -109,12 +114,8 @@
   align-items: center;
   padding-left: 84px; /* clears the traffic lights */
 }
-.ps .brand {
-  font: 600 12px/1 var(--font-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
+/* The logo in the title bar, as in the app (symbol + drawn name, main version on the dark ground). */
+.ps .brand { display: block; height: 17px; width: auto; opacity: 0.92; --logo-pill: #4CF0C2; --logo-mid: #EBF4F1; --logo-word: #EBF4F1; }
 /* The Mac's window buttons, as they look on a window that is not in front. */
 .demo-lights {
   position: absolute;
@@ -156,7 +157,7 @@
   bottom: var(--space-sm);
   padding: 3px 8px;
   border-radius: 6px;
-  background: oklch(0.165 0.011 62 / 0.72);
+  background: rgb(3 27 20 / 0.72);
   font-size: 13px;
   color: var(--ink);
 }
@@ -196,7 +197,7 @@
   padding: var(--space-sm) 2px;
 }
 .ps .tag-btn {
-  --tag: var(--amber);
+  --tag: var(--primary);
   position: relative;
   display: flex;
   align-items: center;
@@ -224,7 +225,7 @@
 }
 .ps .tag-label { max-width: 160px; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; } /* 1.4, not the app's 1: keeps the accent of « À » */
 .ps .tag-key {
-  font: 500 12px/1 var(--font-body);
+  font: 400 12px/1 var(--font-detail);
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
 }
@@ -273,7 +274,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  font: 600 12px/1 var(--font-body);
+  font: 500 11px/1 var(--font-detail);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--red-ink);
@@ -296,7 +297,7 @@
   flex-direction: column;
 }
 .ps .list-title {
-  font: 600 12px/1 var(--font-body);
+  font: 500 11px/1 var(--font-detail);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -318,15 +319,15 @@
   min-height: 0;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 999px;
   flex-shrink: 0;
-  font: 600 16px/1 var(--font-body);
+  font: 700 16px/1 var(--font-body);
   transform: none;
 }
 .ps .btn-stop {
   height: 56px;
   background: var(--ink);
-  color: oklch(0.2 0.02 62);
+  color: var(--bg);
   font-size: 17px;
 }
 /* The page's own button effects stop at the window's edge. */
@@ -348,7 +349,7 @@
   content: "";
   width: 9px; height: 9px;
   border-radius: 2px;
-  background: var(--amber);
+  background: var(--primary);
   transform: rotate(45deg);
 }
 
@@ -394,9 +395,9 @@
 }
 .ps .timer {
   margin-top: var(--space-md);
-  font: 400 56px/1 var(--font-display);
+  font: 400 54px/1 var(--font-detail);
   font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .ps .tracks {
@@ -419,7 +420,7 @@
 .ps .track-icon svg, .ps .asset-icon svg { display: block; width: 100%; height: 100%; }
 .ps .track-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ps .track-kind { margin-left: 6px; font-size: 13px; color: var(--ink-3); }
-.ps .track-size { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.ps .track-size { font: 400 12px/1.3 var(--font-detail); font-variant-numeric: tabular-nums; color: var(--ink-2); }
 
 /* Level meter: 28 segments, lit from the left. --lvl (0–1) is written by hero.js. */
 .ps .meter {
@@ -436,7 +437,7 @@
 .ps .meter i {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--meter-low) 0 62%, var(--amber) 62% 86%, var(--red) 86%);
+  background: linear-gradient(90deg, var(--meter-low) 0 66%, var(--meter-mid) 66% 86%, var(--red) 86%);
   clip-path: inset(0 calc(100% - var(--lvl) * 100%) 0 0);
 }
 /* Tracks with no sound level (picture, screen): a quiet travelling light shows data is flowing. */
@@ -465,7 +466,7 @@
   scrollbar-color: var(--line) transparent;
 }
 .ps .tag-row {
-  --tag: var(--amber);
+  --tag: var(--primary);
   display: grid;
   grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
@@ -476,7 +477,7 @@
 .ps .tag-row + .tag-row { border-top: 1px solid var(--line-soft); }
 .ps .tag-row.is-new { animation: ps-view-in 360ms var(--ease-out) both; }
 .ps .tag-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ps .tag-row-time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+.ps .tag-row-time { font: 400 12px/1.3 var(--font-detail); font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
 
 /* Files, after the stop */
 .ps .asset {

@@ -3,7 +3,14 @@
   "name": "Podcast Scraper",
   "default_lang": "fr",
   "level": 2,
-  "theme": { "accent": "#2a211a", "accent_ink": "#f6eedd", "bg": "#faf6ee", "ink": "#1f1a14", "bg_dark": "#14100c", "ink_dark": "#f3ead9" },
+  "theme": {
+    "accent": "#4CF0C2",
+    "accent_ink": "#031B14",
+    "bg": "#EBF4F1",
+    "ink": "#031B14",
+    "bg_dark": "#031B14",
+    "ink_dark": "#EBF4F1"
+  },
   "tagline": { "fr": "Ton podcast Google Meet, piste par piste", "en": "Your Google Meet podcast, track by track" },
   "headline": { "fr": "Enregistre ton podcast sur Google Meet, une piste par personne.", "en": "Record your podcast on Google Meet, one track per person." },
   "lede": {
@@ -25,7 +32,7 @@
   "download": { "type": "dmg", "url": "https://github.com/Connected-Mate/podcast-scraper/releases/latest/download/Podcast-Scraper.dmg", "repo": "Connected-Mate/podcast-scraper" },
   "install_command": null,
   "hero_image": { "src": "assets/shot-files.jpg", "width": 680, "height": 1700,
-    "alt": { "fr": "Le panneau de l'app après « Préparer le montage » : la liste « Fichiers prêts » (20 fichiers) déroulée sur les fichiers de montage pour Premiere, DaVinci et Final Cut, la vidéo de l'écran partagé, les repères et la transcription, puis le bouton « Ouvrir le dossier ». Session de démonstration.", "en": "The app's panel after “Préparer le montage”: the “Fichiers prêts” (files ready) list of 20 files, scrolled to the timeline files for Premiere, DaVinci and Final Cut, the screen-share video, the tag list and the transcript, then the “Ouvrir le dossier” (open the folder) button. Demo session; the interface is in French." } },
+    "alt": { "fr": "Le panneau de l'app après « Préparer le montage » : les formats proposés, puis la liste « Fichiers prêts » (20 fichiers) déroulée sur les fichiers de montage pour Premiere, DaVinci et Final Cut, le bouton « Ouvrir le dossier » et les six tags. Session de démonstration.", "en": "The app's panel after “Préparer le montage”: the proposed formats, then the “Fichiers prêts” (files ready) list of 20 files, scrolled to the timeline files for Premiere, DaVinci and Final Cut, the “Ouvrir le dossier” (open the folder) button and the six tags. Demo session; the interface is in French." } },
   "og_image": { "fr": "assets/og.jpg", "en": "assets/og-en.jpg", "alt": { "fr": "Podcast Scraper : ton podcast Google Meet, piste par piste.", "en": "Podcast Scraper: your Google Meet podcast, track by track." } },
   "icon": "assets/icon-512.png",
   "features": [
@@ -53,7 +60,7 @@
       "text": { "fr": "Ton agent écrit les chapitres à partir de la transcription ; l'app vérifie les règles de YouTube et te donne le texte prêt à coller. Il fabrique aussi la miniature, à partir d'une image de l'enregistrement.", "en": "Your agent writes the chapters from the transcript; the app checks them against YouTube's rules and gives you the text ready to paste. It also makes the thumbnail, from a frame of the recording." } }
   ],
   "screenshots": [
-    { "src": "assets/shot-timeline.jpg", "webp": "assets/shot-timeline.webp", "width": 2400, "height": 1666,
+    { "src": "assets/shot-timeline.jpg", "webp": "assets/shot-timeline.webp", "width": 2400, "height": 1433,
       "alt": { "fr": "La fenêtre de l'app après un enregistrement : à gauche, l'aperçu vidéo de la personne qui parle et la timeline, avec une ligne par personne, le partage d'écran et les tags ; au milieu, la liste « Qui a dit quoi » ; à droite, le bloc « Formats » avec les rendus, la miniature YouTube et les chapitres. Vrai enregistrement de test.", "en": "The app's window after a recording: on the left, the video preview of whoever is speaking and the timeline, with one lane per person, the screen share and the tags; in the middle, the “Qui a dit quoi” (who said what) list; on the right, the “Formats” block with the renders, the YouTube thumbnail and the chapters. Real test recording; the interface is in French." },
       "caption": { "fr": "Après l'appel : la timeline, « Qui a dit quoi » et l'aperçu qui suit.", "en": "After the call: the timeline, who said what, and a preview that follows along." } },
     { "src": "assets/shot-idle.jpg", "webp": "assets/shot-idle.webp", "width": 680, "height": 1700,
@@ -63,7 +70,7 @@
       "alt": { "fr": "Le panneau de l'app, un enregistrement rouvert après l'appel : le bouton « Préparer le montage » et la liste des six tags posés, « Moment fort » et « À couper », chacun avec son heure. Session de démonstration.", "en": "The app's panel with a recording reopened after the call: the “Préparer le montage” (prepare the edit) button and the list of the six tags placed, “Moment fort” and “À couper”, each with its time. Demo session; the interface is in French." },
       "caption": { "fr": "Après l'appel, tu retrouves tes tags à la seconde près.", "en": "After the call, your tags are there, to the second." } },
     { "src": "assets/shot-files.jpg", "webp": "assets/shot-files.webp", "width": 680, "height": 1700,
-      "alt": { "fr": "Le panneau de l'app après « Préparer le montage » : la liste « Fichiers prêts » (20 fichiers) déroulée sur les fichiers de montage pour Premiere, DaVinci et Final Cut, la vidéo de l'écran partagé, les repères et la transcription, puis le bouton « Ouvrir le dossier ». Session de démonstration.", "en": "The app's panel after “Préparer le montage”: the “Fichiers prêts” (files ready) list of 20 files, scrolled to the timeline files for Premiere, DaVinci and Final Cut, the screen-share video, the tag list and the transcript, then the “Ouvrir le dossier” (open the folder) button. Demo session; the interface is in French." },
+      "alt": { "fr": "Le panneau de l'app après « Préparer le montage » : les formats proposés, puis la liste « Fichiers prêts » (20 fichiers) déroulée sur les fichiers de montage pour Premiere, DaVinci et Final Cut, le bouton « Ouvrir le dossier » et les six tags. Session de démonstration.", "en": "The app's panel after “Préparer le montage”: the proposed formats, then the “Fichiers prêts” (files ready) list of 20 files, scrolled to the timeline files for Premiere, DaVinci and Final Cut, the “Ouvrir le dossier” (open the folder) button and the six tags. Demo session; the interface is in French." },
       "caption": { "fr": "Un clic sur Préparer le montage, et tout est rangé dans un seul dossier.", "en": "One click on Préparer le montage and everything sits in one folder." } },
     { "src": "assets/shot-formats.jpg", "webp": "assets/shot-formats.webp", "width": 680, "height": 1700,
       "alt": { "fr": "Le panneau de l'app, bloc « Formats » : épisode complet, vidéo courte verticale, extraits carré, portrait et large, extrait sonore animé, épisode audio, avec les rendus déjà faits, puis la miniature YouTube agrandie et le début des chapitres. Vrai enregistrement de test.", "en": "The app's panel, “Formats” block: full episode, vertical short, square, portrait and landscape extracts, audiogram, audio episode, with the renders already made, then the enlarged YouTube thumbnail and the start of the chapters. Real test recording; the interface is in French." },

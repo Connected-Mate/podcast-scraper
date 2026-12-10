@@ -1,17 +1,18 @@
 /* motion layer — owned by the motion agent
-   Vocabulary taken from the app (app/app.css): expo-out easing, the tick dial, the pulsing
-   record dot, the segmented level meter, the idle wave.
+   Vocabulary taken from the brand « Chacun sa piste »: three tracks, one per person, each speaking in
+   turn (the symbol's pills and dots, its 24-unit grid), plus the app's expo-out easing.
    Rules: transform + opacity only · everything visible without JS · everything still with
    prefers-reduced-motion · nothing hidden in print. */
 
 :root {
   --m-out: cubic-bezier(.16, 1, .3, 1);      /* the app's --ease-out (expo) */
   --m-quint: cubic-bezier(.23, 1, .32, 1);   /* house out-quint */
-  --m-amber: var(--amber-deep, oklch(0.7 0.13 68));   /* app amber, deepened to stay visible on cream */
-  --m-red: var(--red, oklch(0.66 0.21 27));           /* app record red */
+  /* the symbol's two colours on the current ground: pills (tracks 1 and 3) and the middle track */
+  --m-pill: #031B14;
+  --m-mid: #031B14;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --m-amber: var(--amber, oklch(0.83 0.135 80)); }
+  :root { --m-pill: #4CF0C2; --m-mid: #EBF4F1; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -79,7 +80,7 @@
 /* buttons: lift on hover (soft shadow fades in on a layer), press to .97.
    Only real controls: the demo window keeps its own .btn look. */
 a.btn, button.btn { position: relative; transition: transform .22s var(--m-quint), background-color .2s, border-color .2s, color .2s; }
-a.btn::after, button.btn::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 12px 24px -12px oklch(0.3 0.05 62 / .55); opacity: 0; transition: opacity .25s var(--m-quint); pointer-events: none; }
+a.btn::after, button.btn::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 12px 24px -12px rgb(3 27 20 / .5); opacity: 0; transition: opacity .25s var(--m-quint); pointer-events: none; }
 @media (hover: hover) {
   a.btn:hover, button.btn:hover { transform: translate3d(0, -2px, 0); }
   a.btn:hover::after, button.btn:hover::after { opacity: 1; }
@@ -87,28 +88,17 @@ a.btn::after, button.btn::after { content: ""; position: absolute; inset: -1px; 
 a.btn:active, button.btn:active { transform: scale(.97); transition-duration: .1s; }
 a.btn:active::after, button.btn:active::after { opacity: 0; }
 
-/* download button: the app's tick dial sits around the arrow — it turns slowly, then
-   swings a quarter turn and lights up on hover while the arrow drops into the tray */
+/* download button: the arrow drops into the tray under the pointer */
 .m-ico { position: relative; display: inline-grid; place-items: center; flex: none; }
 .m-ico svg { transition: transform .45s var(--m-out); }
-.m-ico__dial { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; opacity: .6; transform: scale(.94); transition: transform .7s var(--m-out), opacity .3s; pointer-events: none; }
-.m-ico__dial::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: repeating-conic-gradient(currentColor 0 4deg, transparent 4deg 15deg);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-          mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  animation: m-spin 24s linear infinite;
-}
-.m-ico__dial::after { content: ""; position: absolute; left: 50%; top: -1px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--m-red); animation: m-blink 1.6s ease-in-out infinite; }
-[data-download]:hover .m-ico__dial, [data-download]:focus-visible .m-ico__dial { opacity: 1; transform: scale(1) rotate(180deg); }
 [data-download]:hover .m-ico svg, [data-download]:focus-visible .m-ico svg { transform: translate3d(0, 2px, 0); }
-[data-download]:active .m-ico__dial { transform: scale(.9) rotate(210deg); transition-duration: .2s; }
-.cta [data-download] { gap: 14px; }
+[data-download]:active .m-ico svg { transform: translate3d(0, 3px, 0); transition-duration: .12s; }
+.cta [data-download] { gap: 10px; }
 
-/* brand mark: the icon is a dial — it turns a notch */
-.mark img { transition: transform .7s var(--m-out); }
-.mark:hover img, .mark:focus-visible img { transform: rotate(45deg); }
-.mark:active img { transform: rotate(45deg) scale(.94); transition-duration: .12s; }
+/* brand mark: the logo is a fixed drawing (brand book p. 6), it only answers the pointer and the press */
+.mark .logo { transition: transform .2s var(--m-quint), opacity .2s; }
+.mark:hover .logo { opacity: .8; }
+.mark:active .logo { transform: scale(.97); transition-duration: .1s; }
 
 /* language switch: the pill grows in from the centre */
 .langs a { position: relative; z-index: 0; transition: transform .16s var(--m-quint), color .2s; }
@@ -157,86 +147,68 @@ details.m-sizing { overflow: hidden; }
 /* ------------------------------------------------------------------ */
 /* 4 · Looping brand motifs (decorative, aria-hidden, built by JS)     */
 /* ------------------------------------------------------------------ */
-@keyframes m-spin  { to { transform: rotate(360deg); } }
-@keyframes m-spin-back { to { transform: rotate(-360deg); } }
 @keyframes m-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-@keyframes m-wave  { 0%, 100% { transform: scaleY(.14); } 50% { transform: scaleY(var(--peak, .8)); } }
+@keyframes m-in    { from { opacity: 0; } }
+@keyframes m-roll  { to { transform: translate3d(calc(var(--u) * var(--L) * -1), 0, 0); } }
+/* one voice at a time: a track lights up while it speaks, then hands the word over */
+@keyframes m-talk  { 0%, 100% { opacity: var(--m-rest, .28); transform: none; } 7%, 28% { opacity: 1; transform: translate3d(calc(var(--u) * 1.2), 0, 0); } 38% { opacity: var(--m-rest, .28); transform: none; } }
 
 /* loops only run while on screen (.m-run) and while the tab is visible */
 .m-deco:not(.m-run) *, .m-deco:not(.m-run) *::before, .m-deco:not(.m-run) *::after,
 .m-tab-hidden .m-deco *, .m-tab-hidden .m-deco *::before, .m-tab-hidden .m-deco *::after { animation-play-state: paused !important; }
 
-/* hero: two tick dials turning behind the app window — one rises over its top edge in the free
-   space under the title, one shows in the right margin. Placed by motion.js, never behind text. */
-.m-sky { position: absolute; top: 0; left: 0; width: 100%; height: 0; overflow: hidden; overflow: clip; pointer-events: none; z-index: -1; animation: m-fade .7s var(--m-quint) .7s both; }
-.m-dial { position: absolute; left: 0; top: 0; width: var(--s, 0); height: var(--s, 0); border-radius: 50%; color: var(--ink); }
-.m-dial i { position: absolute; inset: 0; border-radius: 50%; will-change: transform; }
-.m-dial__ticks {
-  opacity: .34;
-  background: repeating-conic-gradient(currentColor 0 .55deg, transparent .55deg 5deg);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 24px), #000 calc(100% - 23px));
-          mask: radial-gradient(closest-side, transparent calc(100% - 24px), #000 calc(100% - 23px));
-  animation: m-spin 70s linear infinite;
-}
-.m-dial__major {
-  color: var(--m-amber);
-  background: repeating-conic-gradient(currentColor 0 1.1deg, transparent 1.1deg 30deg);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 40px), #000 calc(100% - 39px));
-          mask: radial-gradient(closest-side, transparent calc(100% - 40px), #000 calc(100% - 39px));
-  animation: m-spin 70s linear infinite;
-}
-.m-dial__inner {
-  inset: 15% !important; opacity: .26;
-  background: repeating-conic-gradient(currentColor 0 .7deg, transparent .7deg 3deg);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-          mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-  animation: m-spin-back 100s linear infinite;
-}
-@media (max-width: 720px) {
-  .m-dial__ticks { -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 16px), #000 calc(100% - 15px)); mask: radial-gradient(closest-side, transparent calc(100% - 16px), #000 calc(100% - 15px)); }
-  .m-dial__major { -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 26px), #000 calc(100% - 25px)); mask: radial-gradient(closest-side, transparent calc(100% - 26px), #000 calc(100% - 25px)); }
-}
+/* the symbol, drawn on its 24-unit grid (brand book p. 4); --u = one unit */
+.m-sym { position: relative; width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
+.m-sym i { position: absolute; display: block; height: calc(var(--u) * 4.5); border-radius: calc(var(--u) * 2.25); background: var(--m-pill); }
+.m-sym i:nth-child(1) { left: calc(var(--u) * 2);    top: calc(var(--u) * 3);    width: calc(var(--u) * 10); }
+.m-sym i:nth-child(2) { left: calc(var(--u) * 17.5); top: calc(var(--u) * 3);    width: calc(var(--u) * 4.5); }
+.m-sym i:nth-child(3) { left: calc(var(--u) * 9);    top: calc(var(--u) * 9.75); width: calc(var(--u) * 11); background: var(--m-mid); }
+.m-sym i:nth-child(4) { left: calc(var(--u) * 2);    top: calc(var(--u) * 16.5); width: calc(var(--u) * 4.5); }
+.m-sym i:nth-child(5) { left: calc(var(--u) * 12);   top: calc(var(--u) * 16.5); width: calc(var(--u) * 10); }
+/* speaking in turn: track 1, then the middle one, then track 3; the dots stay put */
+.m-sym--talk i:nth-child(1), .m-sym--talk i:nth-child(3), .m-sym--talk i:nth-child(5) { opacity: var(--m-rest, .28); animation: m-talk 4.2s var(--m-out) infinite; }
+.m-sym--talk i:nth-child(3) { animation-delay: 1.4s; }
+.m-sym--talk i:nth-child(5) { animation-delay: 2.8s; }
 
-/* section headings: a segmented level meter, alive like a voice (levels driven by JS) */
+/* hero: the conversation as a multitrack tape, three lanes rolling under a playhead; the voice crossing
+   the playhead lights up in the symbol's colours. It sits on the dark stage, same in both modes. */
+.m-tape { --u: 2.6667px; position: absolute; left: 0; right: 0; top: 76px; height: calc(var(--u) * 18); pointer-events: none; animation: m-in .9s var(--m-quint) .6s both; }
+.m-tape__layer { position: absolute; inset: 0; overflow: hidden; }
+.m-tape__lit {
+  -webkit-mask: linear-gradient(90deg, transparent calc(50% - 64px), #000 calc(50% - 6px), #000 calc(50% + 1px), transparent calc(50% + 40px));
+          mask: linear-gradient(90deg, transparent calc(50% - 64px), #000 calc(50% - 6px), #000 calc(50% + 1px), transparent calc(50% + 40px));
+}
+.m-strip { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--u) * var(--L) * 2); animation: m-roll var(--m-dur, 60s) linear infinite; will-change: transform; }
+.m-strip i { position: absolute; display: block; height: calc(var(--u) * 4.5); border-radius: calc(var(--u) * 2.25); }
+.m-tape__base .m-strip i { background: rgb(235 244 241 / .14); }
+.m-tape__lit .m-strip i { background: #4CF0C2; }
+.m-tape__lit .m-strip i.m-l1 { background: #EBF4F1; }
+.m-tape__head { position: absolute; left: 50%; top: -9px; bottom: -9px; width: 2px; margin-left: -1px; border-radius: 1px; background: #A7E944; }
+.m-tape__head::before { content: ""; position: absolute; left: 50%; top: -3px; width: 12px; height: 6px; margin-left: -6px; border-radius: 3px; background: #A7E944; }
+@media (max-width: 719px) { .m-tape { --u: 2.2222px; top: 54px; } }
+
+/* section headings: the symbol, its tracks speaking in turn */
 .m-has-meter { position: relative; }
-.m-meter {
-  position: absolute; left: 0; bottom: calc(100% + 16px); width: 165px; height: 10px; overflow: hidden;
-  -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 7px);
-          mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 7px);
-  background: color-mix(in oklab, var(--ink) 16%, transparent);
-  pointer-events: none;
-}
-.m-meter--c { left: 50%; margin-left: -82.5px; }
-.m-meter i, .m-meter b { position: absolute; inset: 0; display: block; will-change: transform; }
-.m-meter i { overflow: hidden; transform: translate3d(-41.6667%, 0, 0); }
-.m-meter b { transform: translate3d(41.6667%, 0, 0); background: linear-gradient(90deg, var(--m-amber) 0 82.5%, var(--m-red) 82.5%); }
+.m-meter { --u: 2px; position: absolute; left: 0; bottom: calc(100% + 14px); margin-left: -4px; pointer-events: none; }
+.m-meter--c { left: 50%; margin-left: -24px; }
 
-/* coffee panel: the app's idle wave */
+/* coffee block: the symbol, large, talking */
 .m-has-wave { position: relative; }
-.m-wave { position: absolute; right: clamp(28px, 6vw, 84px); top: 50%; height: 84px; margin-top: -42px; display: none; align-items: center; gap: 8px; pointer-events: none; }
-.m-wave i { width: 6px; height: 100%; border-radius: 3px; background: var(--m-amber); transform: scaleY(var(--peak, .5)); animation: m-wave 2.8s ease-in-out infinite; }
-.m-wave i:nth-child(1) { --peak: .34; animation-delay: -2.6s; }
-.m-wave i:nth-child(2) { --peak: .62; animation-delay: -2.2s; }
-.m-wave i:nth-child(3) { --peak: .9;  animation-delay: -1.8s; }
-.m-wave i:nth-child(4) { --peak: .55; animation-delay: -1.4s; }
-.m-wave i:nth-child(5) { --peak: 1;   animation-delay: -1s; background: var(--m-red); }
-.m-wave i:nth-child(6) { --peak: .7;  animation-delay: -.6s; }
-.m-wave i:nth-child(7) { --peak: .46; animation-delay: -.3s; }
-.m-wave i:nth-child(8) { --peak: .8;  animation-delay: -1.2s; }
-.m-wave i:nth-child(9) { --peak: .3;  animation-delay: -2s; }
-@media (min-width: 900px) { .m-wave { display: flex; } }
+.m-wave { --u: 6px; position: absolute; right: clamp(28px, 6vw, 84px); top: 50%; margin-top: -72px; display: none; pointer-events: none; --m-pill: #031B14; --m-mid: #031B14; --m-rest: .22; }
+@media (prefers-color-scheme: dark) { .m-wave { --m-pill: #4CF0C2; --m-mid: #EBF4F1; } }
+@media (min-width: 900px) { .m-wave { display: block; } }
 
 /* ------------------------------------------------------------------ */
 /* 5 · Reduced motion: instant states, loops stopped · print: all shown */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .m-sky, [data-m], [data-m]::before, [data-m] > .feature__ui { opacity: 1 !important; transform: none !important; }
-  .btn:hover, .shot:hover img, .mark:hover img, .coffee__panel .coffee__icon { transform: none !important; }
-  .m-ico__dial { transform: none !important; }
+  [data-m], [data-m]::before, [data-m] > .feature__ui { opacity: 1 !important; transform: none !important; }
+  .btn:hover, .shot:hover img, .coffee__panel .coffee__icon { transform: none !important; }
+  .m-sym i { opacity: 1 !important; }
 }
 @media print {
-  .m-deco, .m-ico__dial { display: none !important; }
+  .m-deco { display: none !important; }
   [data-m], [data-m]::before, [data-m] > .feature__ui, .hero > *, .hero .cta > *, .hero .m-wi, .top { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
   .m-split .m-w { clip-path: none !important; }
 }

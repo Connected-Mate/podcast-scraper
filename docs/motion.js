@@ -120,16 +120,15 @@
   });
 
   var icoDecos = [];
-  /* 3a · Download button: the tick dial around the arrow */
+  /* 3a · Download button: the arrow sits in its own box so it can drop into the tray */
   guard(function () {
     $$('[data-download]').forEach(function (a) {
       var svg = a.querySelector('svg');
       if (!svg || a.querySelector('.m-ico') || getComputedStyle(svg).display === 'none') return;
-      var wrap = el('span', 'm-ico'), dial = el('span', 'm-ico__dial');
+      var wrap = el('span', 'm-ico');
       wrap.setAttribute('aria-hidden', 'true');
       svg.parentNode.insertBefore(wrap, svg);
-      wrap.appendChild(dial); wrap.appendChild(svg);
-      wrap.classList.add('m-deco'); icoDecos.push(wrap);
+      wrap.appendChild(svg);
     });
   });
 
@@ -171,80 +170,64 @@
     });
   });
 
-  /* 4 · Looping brand motifs: tick dials (hero), level meters (section titles), wave (coffee).
+  /* 4 · Looping brand motifs: the multitrack tape (hero), the talking symbol (section titles, coffee).
          Each one runs only while on screen and while the tab is visible. */
   var meters = [];
+  // the brand symbol on its 24-unit grid: five pills, tracks 1 and 3 speak in turn with the middle one
+  function symbol(cls) {
+    var s = el('div', 'm-sym m-sym--talk' + (cls ? ' ' + cls : ''));
+    for (var i = 0; i < 5; i++) s.appendChild(el('i'));
+    return s;
+  }
   guard(function () {
     var decos = [];
-    // hero dials
-    var hero = doc.querySelector('.hero');
-    if (hero) {
-      var sky = el('div', 'm-sky m-deco');
-      sky.setAttribute('aria-hidden', 'true');
-      ['a', 'b'].forEach(function (id) {
-        var dial = el('div', 'm-dial m-dial--' + id);
-        ['ticks', 'major', 'inner'].forEach(function (p) { dial.appendChild(el('i', 'm-dial__' + p)); });
-        sky.appendChild(dial);
-      });
-      doc.body.insertBefore(sky, doc.body.firstChild);
-      // Anchored to the app window: one dial rises behind its top edge (only as far as the free
-      // space above it allows, never behind text), the other turns in the right-hand margin.
-      var dials = sky.children;
-      var box = function (n) { var x = 0, y = 0, w = n.offsetWidth, h = n.offsetHeight; while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x: x, y: y, w: w, h: h }; };
-      var place = function () {
-        var fig = hero.querySelector('.hero__visual'), win = fig && (fig.querySelector('.demo') || fig);
-        if (!win || !win.offsetWidth) { sky.style.height = '0'; return; }
-        var f = box(win), small = root.clientWidth < 900;
-        var R = small ? Math.min(f.w * 0.46, 190) : 280, cx = f.x + f.w * (small ? 0.5 : 0.27), limit = 0;
-        $$(':scope > *', hero).forEach(function (c) {
-          if (c === fig || !c.offsetWidth) return;
-          var b = box(c);
-          if (b.x + b.w > cx - R * 0.85 && b.x < cx + R * 0.85) limit = Math.max(limit, b.y + b.h);
+    // hero: a conversation on three lanes, in the symbol's units (pill 4.5 high, lanes 6.75 apart, dot = 4.5)
+    var stage = doc.querySelector('.hero__visual');
+    if (stage) {
+      var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      var L = 720, pills = [], t = 6, lane = 0;
+      while (t < L - 30) {
+        var next = Math.floor(rnd() * 3); lane = next === lane ? (lane + 1 + Math.floor(rnd() * 2)) % 3 : next;
+        var len = rnd() < 0.22 ? 4.5 : Math.round(10 + rnd() * 26);
+        if (t + len > L - 8) break;
+        pills.push([lane, t, len]);
+        if (len > 18 && rnd() < 0.45) pills.push([(lane + 1 + Math.floor(rnd() * 2)) % 3, t + Math.round(len * (0.3 + rnd() * 0.3)), 4.5]); // a short "mm-hm" from someone else
+        t += len + 5.5 + Math.round(rnd() * 4);
+      }
+      var tape = el('div', 'm-tape m-deco');
+      tape.setAttribute('aria-hidden', 'true');
+      tape.style.setProperty('--L', String(L));
+      ['base', 'lit'].forEach(function (kind) {
+        var layer = el('div', 'm-tape__layer m-tape__' + kind), strip = el('div', 'm-strip');
+        [0, L].forEach(function (off) {
+          pills.forEach(function (p) {
+            var i = el('i', 'm-l' + p[0]);
+            i.style.cssText = 'left:calc(var(--u) * ' + (p[1] + off) + ');width:calc(var(--u) * ' + p[2] + ');top:calc(var(--u) * ' + (p[0] * 6.75) + ')';
+            strip.appendChild(i);
+          });
         });
-        var peek = Math.max(0, Math.min(f.y - limit - 16, R * 0.62));
-        dials[0].style.cssText = '--s:' + R * 2 + 'px;transform:translate3d(' + (cx - R) + 'px,' + (f.y - peek) + 'px,0)';
-        var R2 = small ? 150 : 230;
-        dials[1].style.cssText = '--s:' + R2 * 2 + 'px;transform:translate3d(' + (f.x + f.w + (small ? 2 : 36) - R2) + 'px,' + (f.y + Math.min(f.h * 0.45, 330) - R2) + 'px,0)';
-        sky.style.height = (f.y + f.h - 12) + 'px';
-      };
-      place();
-      var raf = 0, replace = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
-      window.addEventListener('resize', replace);
-      window.addEventListener('load', replace);
-      if (window.ResizeObserver) new ResizeObserver(replace).observe(hero);
-      decos.push(sky);
+        layer.appendChild(strip); tape.appendChild(layer);
+      });
+      tape.appendChild(el('div', 'm-tape__head'));
+      stage.insertBefore(tape, stage.firstChild);
+      decos.push(tape);
     }
-    // level meter above each section title
-    $$('[data-reveal] > .h2, .section > .h2').forEach(function (h, idx) {
+    // the talking symbol above each section title
+    $$('[data-reveal] > .h2, .section > .h2').forEach(function (h) {
       if (h.querySelector('.m-meter')) return;
-      var m = el('span', 'm-meter m-deco'), lit = el('i'), bar = el('b');
+      var m = el('span', 'm-meter m-deco');
       m.setAttribute('aria-hidden', 'true');
       if (getComputedStyle(h).textAlign === 'center') m.classList.add('m-meter--c');
-      lit.appendChild(bar); m.appendChild(lit);
+      m.appendChild(symbol());
       h.classList.add('m-has-meter'); h.appendChild(m);
-      if (!reduce && lit.animate) {
-        // a voice-like level: 24 segments, a new level every ~130 ms, snapped to whole segments
-        var a = [], b = [], lvl = 10 + (idx * 3) % 7, i;
-        for (i = 0; i < 22; i++) {
-          lvl = Math.max(5, Math.min(23, lvl + Math.round((Math.sin(i * 1.7 + idx * 2.3) + Math.sin(i * 0.6 + idx)) * 4.2)));
-          var off = (100 - lvl / 24 * 100).toFixed(3);
-          a.push({ transform: 'translate3d(-' + off + '%,0,0)', easing: 'steps(1, end)' });
-          b.push({ transform: 'translate3d(' + off + '%,0,0)', easing: 'steps(1, end)' });
-        }
-        a.push(a[0]); b.push(b[0]);
-        var opt = { duration: 2900, iterations: Infinity };
-        var pair = [lit.animate(a, opt), bar.animate(b, opt)];
-        pair.forEach(function (x) { x.pause(); });
-        m._anims = pair; meters.push(m);
-      }
       decos.push(m);
     });
-    // wave in the coffee panel
+    // the coffee block: the same symbol, large
     var panel = doc.querySelector('.coffee__panel');
     if (panel && !panel.querySelector('.m-wave')) {
       var wave = el('div', 'm-wave m-deco');
       wave.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 9; i++) wave.appendChild(el('i'));
+      wave.appendChild(symbol());
       panel.classList.add('m-has-wave'); panel.appendChild(wave);
       decos.push(wave);
     }

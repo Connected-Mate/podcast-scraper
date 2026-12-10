@@ -10,4 +10,4 @@ Un souci ? [Ouvre une issue](https://github.com/Connected-Mate/podcast-scraper/i
 
 Ce dépôt contient le site et les téléchargements. Le code de l'application n'est pas public. © Connected Mate, tous droits réservés.
 
-Crédits : polices du système uniquement ; icône de l'app © Connected Mate.
+Crédits : polices Schibsted Grotesk, Hanken Grotesk et DM Mono, sous licence SIL Open Font License 1.1 (textes dans `docs/fonts/`) ; logo et icône de l'app © Connected Mate.
